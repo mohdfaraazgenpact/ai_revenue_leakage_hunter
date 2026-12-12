@@ -25,6 +25,8 @@ Meridian Freightways Inc, contract C-2003, service LOG-3003 (last-mile parcel de
 
 > "The amendment is on page 4. It existed in the contract, but the invoice records do not reflect the amended entitlement."
 
+Say once, here: *"The 2024–2025 dates are a deliberate synthetic history, built to test amendments and escalations, not current market pricing."* (plan v11, W2)
+
 **Reaction we want:** "I can see why this is hard to find at scale."
 
 ## Reveal 2: The financial discrepancy (30 s)
@@ -64,6 +66,13 @@ Optional, only if the live AI call is available and Offline demo mode is off: th
 - Home: *Finance validated* moves from $0 to **$82,108**. *Cash recovered* still reads **Not yet tracked**.
 
 > "Detected is not validated, and validated is not cash. Today the prototype covers detection and Finance validation. Rebilling, receivables and cash receipt are the target operating model we take into a pilot."
+
+### Recorded-pitch variant (plan v12)
+For the recorded pitch, **do not record a decision**. The recording would otherwise show a simulated Finance approval. Instead: Review Queue → *Findings to validate* → F-003, point at the decision controls, and say:
+
+> "It doesn't replace Finance judgement. A person validates each finding, and the decision is audit-logged."
+
+Then return to the deck (slide 5) for "detected is not validated, validated is not billed, and billed is not collected". Home keeps *Finance validated* at $0, which supports the point. The full script is `docs/pitch_script.md`.
 
 ## Closing line
 > "The breakthrough isn't another dashboard that reports what happened. It's connecting what the business was entitled to earn with what it billed, and giving Finance the evidence to act on the difference."
