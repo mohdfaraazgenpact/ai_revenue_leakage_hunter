@@ -40,7 +40,7 @@ Say once, here: *"The 2024–2025 dates are a deliberate synthetic history, buil
 | Billed price | $11.25 | $11.25 | $11.53 |
 | Result | Match, $0 | **$5,361.00** (0.75 × 7,148) | **$5,289.90** (0.77 × 6,870) |
 
-The September invoice predates the amendment and is correctly a match. From June 2025, billing *did* apply the escalation, but to the old price (11.25 × 1.025 = 11.53). The amendment was missed, so every escalation now compounds the gap.
+The September invoice predates the amendment and is correctly a match. From June 2025, billing *did* apply the escalation, but to the wrong base price (11.25 × 1.025 = 11.53). That is the business failure to land: the escalation was applied, to the wrong base. The amendment was missed, so every escalation now compounds the gap.
 
 **Total:** 15 invoices, Oct 2024 to Dec 2025, **$82,107.94** potential underbilling. Calculation shown: `USD 12.00 (AM1) x (1 + 2.5%) [2025-06-01] = USD 12.30`.
 
@@ -70,7 +70,7 @@ Optional, only if the live AI call is available and Offline demo mode is off: th
 ### Recorded-pitch variant (plan v12)
 For the recorded pitch, **do not record a decision**. The recording would otherwise show a simulated Finance approval. Instead: Review Queue → *Findings to validate* → F-003, point at the decision controls, and say:
 
-> "It doesn't replace Finance judgement. A person validates each finding, and the decision is audit-logged."
+> "It doesn't replace Finance judgement. Each finding is presented for human validation, and the decision is captured in an audit trail."
 
 Then return to the deck (slide 5) for "detected is not validated, validated is not billed, and billed is not collected". Home keeps *Finance validated* at $0, which supports the point. The full script is `docs/pitch_script.md`.
 

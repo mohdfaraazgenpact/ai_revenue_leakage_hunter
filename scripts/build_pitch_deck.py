@@ -177,7 +177,7 @@ I'm [name], and this is AI Revenue Leakage Hunter.
 
 In order-to-cash, pricing lives in contracts: base prices, annual escalations, and amendments signed months later, sometimes on page four of a PDF. Billing runs from a price master. When the two drift apart, nothing necessarily raises an alert.
 
-A customer will never tell you they've been underbilled. So the gap repeats on every invoice, and compounds with every escalation. Today, finding it means someone reading contracts line by line against invoices. That doesn't scale.
+A customer is unlikely to tell you they've been underbilled. So the gap repeats on every invoice, and compounds with every escalation. Today, finding it means someone reading contracts line by line against invoices. That doesn't scale.
 """,
 )
 
@@ -252,11 +252,11 @@ notes(
     """
 [about 30 s]
 
-How much value could be hiding here? Published studies put revenue leakage at three to five percent or more. We deliberately plan on one percent.
+How much value could be hiding here? MGI Research puts revenue leakage at three to five percent, but across the whole monetisation process. We address a narrower problem: the gap between contractual entitlement and invoiced price. So we deliberately plan on one percent.
 
-For an illustrative business with one billion dollars of billings in scope, that's ten million dollars worth investigating.
+For an illustrative business with one billion dollars of billings in scope, that's ten million dollars worth investigating. Not ten million recovered: ten million to investigate, validate and quantify.
 
-We don't assume all of it is recoverable. We need a systematic way to find the discrepancies, prove which ones are valid, and track which ones turn into cash.
+We need a systematic way to find the discrepancies, prove which ones are valid, and track which ones turn into cash.
 """,
 )
 
@@ -394,13 +394,8 @@ textbox(
     0.6,
     [
         [
-            (
-                "The amendment on page 4 was never billed. When the escalation came, billing applied it "
-                "to the old price.",
-                14,
-                False,
-                MUTED,
-            )
+            ("The escalation was applied, but to the wrong base price. ", 14, True, BLACK),
+            ("The page 4 amendment was never billed.", 14, False, MUTED),
         ]
     ],
 )
@@ -436,7 +431,7 @@ APP: Open evidence > Contract evidence, C-2003, page 4.
 The original unit price was eleven twenty-five. On page four, an amendment raises it to twelve dollars from September 2024. The amendment is in the contract. The invoice records never picked it up.
 
 APP: Prioritised findings > F-003. Price chart, then evidence panel.
-Then in June 2025, billing did apply the two-and-a-half percent escalation, but to the old price. Eleven fifty-three instead of twelve thirty.
+Then in June 2025, the two-and-a-half percent escalation was applied, but to the wrong base price: eleven fifty-three instead of twelve thirty.
 Across fifteen invoice lines, that's about eighty-two thousand dollars of potential underbilling. [PAUSE]
 Every number is traceable to the clause and the invoice line, and Finance gets a recommended action and a draft rebilling note.
 
@@ -444,7 +439,7 @@ APP: Review Queue > Data exceptions (IL-00801).
 What the system refuses to do matters just as much. An invoice in euros against a dollar contract, with no approved exchange-rate policy? No number. It goes to a person. Duplicates, invalid dates and ambiguous clauses go to review too. The system never guesses.
 
 APP: Findings to validate > F-003. Point at the decision controls. DO NOT record a decision.
-And it doesn't replace Finance judgement. A person validates each finding, and the decision is audit-logged.
+And it doesn't replace Finance judgement. Each finding is presented for human validation, and the decision is captured in an audit trail.
 
 >> SWITCH BACK TO THE DECK, slide 5.
 """,
@@ -628,7 +623,7 @@ notes(
 
 What's proven today: every finding comes with clause-level evidence and a deterministic calculation. Anything uncertain goes to review, and every decision is logged. It's a working prototype on synthetic data, with a hundred automated tests.
 
-On our development set, the AI version read every key contract field correctly and found all the seeded leakage, with no false overbilling. A rules-only baseline missed almost thirty percent of the affected lines. To be clear, that's a development set, not a blind test. Our next milestone is a blind test on contracts the system has never seen.
+On our development set, the AI version read every key contract field correctly and found all the seeded leakage, with no false overbilling. To be clear, that's a development set, not a blind test. Our next milestone is a blind test on contracts the system has never seen.
 
 What we need: a Finance partner to validate the rules and the workflow, time with the owners of our existing Finance platforms to see where this fits, and sponsorship for a controlled pilot on authorised data.
 
