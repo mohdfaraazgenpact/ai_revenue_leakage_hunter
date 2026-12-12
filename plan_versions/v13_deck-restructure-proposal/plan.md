@@ -1,6 +1,6 @@
 # AI Revenue Leakage Hunter: PoC Plan, v13 (Deck Restructure Proposal)
 
-> **v13 change note**: **proposed, awaiting mentor verdict.** The pitch moves from live app navigation to a click-through demo page (built, ready for review). It also proposes restructuring the deck: opportunity, gap and solution on one slide; a "complements the existing Finance ecosystem" message; an appendix with the end-to-end workflow. Nothing in the deck or script has changed yet. Everything in v12 still applies until the verdict.
+> **v13 change note**: **approved by the mentor on 2026-12-12 (verdict A1, B1, C2, D1, E1, with four wording changes); built.** The pitch moves from live app navigation to a click-through demo page. The deck is restructured: opportunity, gap and solution on one slide; a "complements the existing Finance ecosystem" message; an appendix with the end-to-end workflow. v13 is the current design; v12 is the previous recording baseline.
 
 ## 1. What we need from you
 A verdict on the five decisions in section 4 (A–E). Each lists the options and our recommendation, so a reply such as "A1, B1, C2, D1, E1" is enough. Please also flag any wording you'd change in section 5.
@@ -82,11 +82,48 @@ The proposal keeps v9–v12's claim rules. Changes against the collaboration sli
 3. Timed rehearsal, then record.
 4. Record the final commit hash and recording time in this plan.
 
-## 7. Work items
+## 7. Mentor verdict (2026-12-12)
+**Verdict: A1, B1, C2, D1, E1.** All five recommendations approved.
+
+**Wording changes, all applied:**
+
+| Location | Wording |
+|---|---|
+| Slide 2, opportunity | $1B in billings × 1% planning assumption = $10M potential leakage to investigate |
+| Slide 2, solution | AI extracts and explains. Deterministic rules reconcile and quantify. Finance validates and decides. |
+| Slide 5, ecosystem | Designed to complement existing Finance platforms, not replace them. The precise integration points would be validated with platform owners. |
+| Appendix A1 | Every step labelled **Built in PoC** or **Proposed for pilot** (also in A2) |
+
+**Conditions, all met:**
+
+| Condition | How it's met |
+|---|---|
+| Demo page: six screens, full screen, keyboard navigation, script hidden | Unchanged six screens; F for full screen; → / ← navigation; script hidden until N |
+| Slide 5 keeps the three-part ask | Finance partner, platform-owner time, pilot sponsorship |
+| Appendix A1–A4 only | A5 not in the deck; its answers stay in the script's *If asked* section |
+| Meridian slide kept as a hidden fallback | Slide 3, hidden; in the show, type 3 + Enter |
+| Timing 5:10–5:20 | About 660 spoken words (about 4:40), plus the switches |
+
+**Controls, all observed:**
+- No new financial claims.
+- No suggestion that Finance validated or recovered the amount.
+- No claim that existing platforms lack capabilities.
+- No implication that pilot capabilities are built or production-ready: A1 and A2 label them, and A4 says so.
+
+## 8. As built
+| Item | Result |
+|---|---|
+| Deck | 5 pitch slides (slide 3 hidden) + appendix divider + A1–A4; Genpact brand check 11/11; every slide rendered through PowerPoint and checked visually; the Demo link on slide 2 opens `../HTML/demo_walkthrough.html` |
+| Speaker notes | Match `docs/pitch_script.md` sentence for sentence |
+| Merged slide 2 | Script trimmed by about 40 words to hold the timing target |
+| Meridian slide | Corrected first period: Jun–Sep 2024 (4 lines), not just Sep 2024 |
+| A3 figures | Recomputed from `data/output/line_results.csv`: 4 / 8 / 7 lines; 32,293 / 58,301 / 49,847 units; $0.00 / $43,725.75 / $38,382.19; total 15 lines, 108,148 units, $82,107.94 |
+
+## 9. Work items
 | # | Item | Owner | Status |
 |---|---|---|---|
-| 41 | Demo page replacing live app navigation | Builder | Done, for review |
-| 42 | Mentor verdict on decisions A–E | Mentor | Open |
-| 43 | Deck restructure and appendix, per the verdict | Builder | Waiting on 42 |
-| 44 | Script update and timing | Builder | Waiting on 42 |
+| 41 | Demo page replacing live app navigation | Builder | Done, approved |
+| 42 | Mentor verdict on decisions A–E | Mentor | Done: A1, B1, C2, D1, E1 |
+| 43 | Deck restructure and appendix, per the verdict | Builder | Done |
+| 44 | Script update and timing | Builder | Done |
 | 34, 40 | Rehearse and record (v11, v12) | Builder | Open |

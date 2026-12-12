@@ -1,6 +1,6 @@
 # Live Reveal: One Case, Four Reveals (about 2 minutes)
 
-The on-stage demo for the showcase (plan v10). One discrepancy carries the whole story, from contract to cash. The full mentor walkthrough is in `docs/demo_script.md`.
+The on-stage demo for the showcase (plan v10). **For the recorded pitch (plan v13), the demo runs from the click-through page `outputs/HTML/demo_walkthrough.html`, not the live app; follow `docs/pitch_script.md`.** This document stays the reference for the case itself. One discrepancy carries the whole story, from contract to cash. The full mentor walkthrough is in `docs/demo_script.md`.
 
 Every figure below comes from the current synthetic run (Claude extraction, dataset fingerprint `cca8a43cec67`). Re-check them if the data is regenerated.
 
