@@ -155,7 +155,9 @@ Answer: About one month of my own effort. That covered solution design, implemen
 The work was iterative. I started with the core contract-to-invoice reconciliation concept, then refined the extraction and validation logic, strengthened the financial calculation controls, evaluated the prototype against synthetic test data, and used mentor feedback to improve the business narrative and the demo.
 
 **27. Did you build the solution independently or with assistance from other people or AI coding tools?**
-Answer: [Builder to confirm wording] One builder, with two mentors (Business/O2C, and AI/Engineering) who reviewed the work and decided on scope. Claude Code was used as an AI coding assistant. Judges may ask this, so state it plainly.
+Answer: I conceptualised the solution independently, defined the problem scope, designed the overall approach, and guided the development of the prototype. Two mentors (Business/O2C, and AI/Engineering) reviewed the work and gave feedback.
+
+I used Claude Code as an AI-assisted development tool, to speed up coding, implementation, debugging, testing and iterative refinement. I remained responsible for the solution architecture, business logic, AI extraction approach, deterministic financial calculations, validation controls, evaluation criteria, and the final implementation decisions. Claude Code supported development productivity; it did not define or own the solution.
 
 **28. What percentage of the proposed solution is currently implemented?**
 Answer: Of the 13 end-to-end steps in appendix A2, 10 are built in the PoC (2 of them in limited form: demo decisions only, and a decision record only). The remaining 3 (billing correction, receivables and cash tracking, measuring cash recovered) are proposed for the pilot. Production work (integration, security, scale) hasn't started.
@@ -332,7 +334,16 @@ Answer: [Proposed] Finance-validated findings above the agreed precision thresho
 Answer: [Builder to answer. Keep it consistent with Q2: why you chose this problem as a plausible enterprise gap worth testing, not a client incident you witnessed.]
 
 **68. What parts of the solution did you personally conceptualise and implement?**
-Answer: [Builder to answer. The project record shows one builder, with the mentors in review and decision roles.]
+Answer: I conceptualised the solution, defined the problem scope and designed the overall approach. I owned:
+- the solution architecture
+- the business logic
+- the AI extraction approach
+- the deterministic financial calculations
+- the validation controls
+- the evaluation criteria
+- the final implementation decisions
+
+I directed the implementation, using Claude Code as an AI-assisted development tool (see Q27).
 
 **69. What did you learn that materially changed your original approach?**
 Answer: [Builder to confirm] From the record:
