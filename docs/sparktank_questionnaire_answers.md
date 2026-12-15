@@ -356,7 +356,12 @@ Answer: The pilot meets the thresholds agreed in advance on the four measures in
 ## 9. Personal contribution and innovation journey
 
 **67. What triggered you to pursue this idea?**
-Answer: [Builder to answer. Keep it consistent with Q2: why you chose this problem as a plausible enterprise gap worth testing, not a client incident you witnessed.]
+Answer: Three things:
+1. I wanted to apply AI to a tangible business problem with a measurable financial outcome, rather than build another generic GenAI chatbot.
+2. Contract-to-invoice leakage was an opportunity to combine what LLMs do well (reading and interpreting contract language) with deterministic financial controls that keep the money arithmetic exact and auditable.
+3. I wanted to build a practical, commercially viable AI solution for Spark Tank: something that works end to end and could move into a pilot.
+
+As Q2 says, the trigger was not a client incident I witnessed. I chose a plausible enterprise problem and built a solution that can be tested.
 
 **68. What parts of the solution did you personally conceptualise and implement?**
 Answer: I conceptualised the solution, defined the problem scope and designed the overall approach. I owned:
