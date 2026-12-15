@@ -237,7 +237,13 @@ These costs would be quantified during a controlled pilot, from contract and inv
 Answer: [Proposed] (validated value, then cash actually collected) ÷ (pilot cost plus Finance review time). Pilot measures (appendix A4): coverage, detection, accuracy (findings Finance validated ÷ findings reviewed), financial impact, efficiency and governance.
 
 **43. What is the minimum measurable business outcome that would justify deploying the solution?**
-Answer: [Builder and sponsor to agree before the pilot] Suggested form: validated value of at least X times pilot cost, Finance-validated precision of at least Y%, and no material false findings reaching a customer. Thresholds are to be agreed before any real data is seen.
+Answer: The minimum success criteria for a first enterprise pilot cover four measures:
+1. **Finance-validated leakage value.** The potential underbilling found and independently validated by Finance, keeping detected opportunities separate from confirmed recoverable value.
+2. **Finding precision.** The percentage of flagged findings that Finance confirms as genuine contract or billing discrepancies.
+3. **Finance review efficiency.** The average time Finance needs to review, verify and decide on each finding.
+4. **Progress to financial recovery.** Validated findings can go through the proper billing-correction process, with the amounts invoiced and the cash actually collected tracked afterwards.
+
+Numerical thresholds will be agreed with the pilot sponsor and Finance stakeholders before the pilot starts. No recovery or ROI will be claimed until actual results support it.
 
 ---
 
@@ -333,7 +339,7 @@ Answer: [Proposed]
 - **90 days:** pilot measures reported (validated value, precision, review time), and a go/no-go decision on scale-up.
 
 **66. What would constitute a successful pilot?**
-Answer: [Proposed] Finance-validated findings above the agreed precision threshold, validated value above the agreed multiple of pilot cost, review time per finding below the manual baseline, and a complete evidence and audit trail for every decision.
+Answer: The pilot meets the thresholds agreed in advance on the four measures in Q43: Finance-validated leakage value, finding precision, Finance review efficiency, and progress to financial recovery. Every decision must also have a complete evidence and audit trail.
 
 ---
 
