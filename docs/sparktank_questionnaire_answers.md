@@ -17,7 +17,13 @@ All data is synthetic. No figure below is a measured client result or recovered 
 Answer: Pricing entitlement sits in contracts: base prices, annual escalations, and amendments signed months later, sometimes as wording on page 4 of a PDF. Billing runs from a price master. When the two drift apart, no alert fires, customers rarely report being underbilled, and the gap repeats on every invoice and compounds with every escalation. Finding it today means reading contracts line by line against invoices, which doesn't scale.
 
 **2. Have you personally observed this problem in a client engagement, Finance operation or O2C process?**
-Answer: [Builder to confirm: a named example, even anonymised, would strengthen the case more than any other answer here.]
+Answer: No. I have not personally observed or validated a specific contract-to-invoice leakage incident in a client engagement, so I don't claim first-hand evidence.
+
+The problem hypothesis comes from the wider challenges of enterprise Finance and O2C: interpreting contracts, managing prices and amendments, invoice accuracy, and revenue assurance. In these areas, discrepancies are hard to find consistently through manual reviews and fragmented systems.
+
+I explored the problem by building a working prototype on synthetic contracts and invoice data. It shows how AI-assisted contract interpretation, evidence-backed extraction, deterministic calculation and Finance review could identify potential underbilling.
+
+The next critical step is to validate the problem, the workflow and the measurable business value with Finance and O2C stakeholders, using authorised real data.
 
 **3. Who experiences this problem most directly: CFO, Finance Controller, O2C Head, Billing Operations or Revenue Assurance?**
 Answer: Contract administration owns the price master, and billing operations raise the invoices. Revenue assurance and the Finance controller own the loss. The O2C head and the CFO see it only as lower revenue and cash. In the prototype, findings are routed to an owner; in the demo case it is Contract Administration.
@@ -321,7 +327,7 @@ Answer: [Proposed] Finance-validated findings above the agreed precision thresho
 ## 9. Personal contribution and innovation journey
 
 **67. What triggered you to pursue this idea?**
-Answer: [Builder to answer]
+Answer: [Builder to answer. Keep it consistent with Q2: why you chose this problem as a plausible enterprise gap worth testing, not a client incident you witnessed.]
 
 **68. What parts of the solution did you personally conceptualise and implement?**
 Answer: [Builder to answer. The project record shows one builder, with the mentors in review and decision roles.]
@@ -342,7 +348,7 @@ Answer:
 Answer: [Builder to confirm] Candidates from the record: the free Gemini route was blocked (no key, no policy approval), forcing the switch to Claude, and the blind-test contracts are still outstanding, so no blind accuracy figure exists.
 
 **72. What makes you personally invested in taking this idea forward?**
-Answer: [Builder to answer]
+Answer: [Builder to answer. Position: the builder who identified a plausible enterprise problem, built a testable solution, and is now seeking Finance validation.]
 
 **73. If selected as a winner, what would you do next?**
 Answer: [Builder to confirm] Following the pitch ask: secure a Finance partner, meet the Finance platform owners, run the blind test, then a controlled pilot on authorised data, following the 30/60/90-day plan above.
