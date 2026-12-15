@@ -222,7 +222,16 @@ The prototype covers detected and validated. Billed and collected are pilot scop
 Answer: Not measured. In the pilot it would be measured as time to identify, and time to review, a finding compared with the current manual process. The prototype prices 1,582 lines in about 2 seconds once terms are extracted, but there is no manual baseline to compare against yet.
 
 **41. What would be the likely implementation and operating costs?**
-Answer: [Builder to estimate; not costed yet] The cost drivers would be AI calls per contract (extraction runs once per contract or amendment, not per invoice), integration effort for each source system, hosting, and Finance reviewer time.
+Answer: A formal estimate of enterprise implementation and operating costs hasn't been done yet. The prototype was built with Python, synthetic data and Claude Code, and has no production infrastructure or enterprise integrations.
+
+The main cost components expected in production:
+- cloud infrastructure, hosting and storage
+- LLM or API use for contract extraction and analysis. Extraction runs once per contract or amendment, not per invoice line.
+- integration with contract repositories, ERP and billing platforms
+- security, access controls, monitoring and maintenance
+- Finance reviewer time to validate findings and approve corrective actions
+
+These costs would be quantified during a controlled pilot, from contract and invoice volumes, integration complexity, model usage and review effort.
 
 **42. How would you measure ROI during a pilot?**
 Answer: [Proposed] (validated value, then cash actually collected) ÷ (pilot cost plus Finance review time). Pilot measures (appendix A4): coverage, detection, accuracy (findings Finance validated ÷ findings reviewed), financial impact, efficiency and governance.
