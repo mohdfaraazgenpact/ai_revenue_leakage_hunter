@@ -150,7 +150,9 @@ Answer:
 ## 4. Prototype and execution
 
 **26. How much time did you spend developing the prototype?**
-Answer: [Builder to confirm. The plan allowed 10 working days for the PoC; the git history runs from 15 Oct to 15 Dec 2026, including mentor review rounds and pitch preparation.]
+Answer: About one month of my own effort. That covered solution design, implementation, synthetic data generation, AI integration, testing, refinement based on mentor feedback, and pitch preparation.
+
+The work was iterative. I started with the core contract-to-invoice reconciliation concept, then refined the extraction and validation logic, strengthened the financial calculation controls, evaluated the prototype against synthetic test data, and used mentor feedback to improve the business narrative and the demo.
 
 **27. Did you build the solution independently or with assistance from other people or AI coding tools?**
 Answer: [Builder to confirm wording] One builder, with two mentors (Business/O2C, and AI/Engineering) who reviewed the work and decided on scope. Claude Code was used as an AI coding assistant. Judges may ask this, so state it plainly.
