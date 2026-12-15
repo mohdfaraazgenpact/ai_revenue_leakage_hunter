@@ -296,10 +296,15 @@ Answer: [Proposed, not researched in depth] Contract lifecycle management tools 
 Answer: Trustworthy evidence. Every number traces to a quoted clause and to invoice lines, uncertain cases are refused rather than guessed, and Finance makes the decision. Combined with Genpact's position inside client O2C operations.
 
 **54. Could this become a reusable enterprise product or accelerator?**
-Answer: [Proposed] Most naturally as an accelerator in Genpact O2C and Finance engagements, or as a capability inside Finance One, rather than a standalone product.
+Answer: [Proposed] Yes, as an accelerator in Finance and O2C engagements rather than a standalone product. It would be delivered through the diagnostic, managed-service and transformation-accelerator stages in Q55. Its fit with Finance One is still to be validated with the platform owners.
 
 **55. Would you sell it as a SaaS product, a managed service, a consulting-led solution or an enterprise licence?**
-Answer: [Builder to decide] Suggested: a consulting-led diagnostic (a one-off scan of a client's contracts), followed by a managed service inside the O2C delivery. Not decided yet.
+Answer: [Proposed; needs validation through an enterprise pilot] Consulting-led, with the solution positioned as an AI-powered accelerator in Finance and O2C transformation engagements. Three stages:
+1. **Fixed-scope diagnostic.** A contract-to-invoice leakage assessment on an agreed sample of contracts and invoice data, identifying potential discrepancies and quantifying the opportunities Finance validates.
+2. **Managed service.** After a successful diagnostic, the solution runs inside the existing Finance and O2C processes: ongoing contract interpretation, invoice reconciliation, exception identification and Finance review.
+3. **Transformation accelerator.** The capability becomes an accelerator in wider Finance transformation, revenue assurance and O2C improvement programmes, building on existing enterprise platforms and delivery relationships.
+
+A client starts with a controlled, measurable engagement and adopts more as business value is demonstrated.
 
 **56. How would you price it?**
 Answer: [Builder to decide] Options: a fixed-fee diagnostic, a share of validated or collected recovery (common in recovery audit, but needs Legal review), or a per-contract fee within a managed service. Not decided yet.
