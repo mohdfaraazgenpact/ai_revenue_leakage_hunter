@@ -307,7 +307,12 @@ Answer: [Proposed; needs validation through an enterprise pilot] Consulting-led,
 A client starts with a controlled, measurable engagement and adopts more as business value is demonstrated.
 
 **56. How would you price it?**
-Answer: [Builder to decide] Options: a fixed-fee diagnostic, a share of validated or collected recovery (common in recovery audit, but needs Legal review), or a per-contract fee within a managed service. Not decided yet.
+Answer: [Proposed; to be refined after pilot validation] A hybrid structure that follows the stages in Q55:
+1. **Fixed-fee diagnostic.** A set fee for the first contract-to-invoice leakage assessment, based on the agreed scope, the contract sample and the invoice volume.
+2. **Recurring managed-service fee.** Based on service scope, contract and invoice volumes, and operational support needs.
+3. **Optional outcome-linked fee.** A performance-based fee tied to recovery that Finance has validated and that has actually been collected. Subject to contractual, commercial, compliance and legal approval.
+
+This gives clients an accessible entry point, supports recurring service revenue, and ties part of the commercial value to measurable financial results. Final pricing and commercial viability will be set from pilot evidence.
 
 **57. Could it be extended into accounts payable, procurement, contract compliance or other financial processes?**
 Answer: [Proposed] Yes. The same pattern (contract entitlement, then actual transactions, then evidence-backed differences) applies to supplier overbilling in AP and procurement, and to contract-compliance checks.
