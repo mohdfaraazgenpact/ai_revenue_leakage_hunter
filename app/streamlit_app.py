@@ -52,43 +52,102 @@ VALIDATED, UNRESOLVED, CLOSED = (
 DISCLAIMER = "Prototype using synthetic data. Findings are potential discrepancies, not confirmed recoveries."
 
 st.set_page_config(page_title="AI Revenue Leakage Hunter", page_icon=":mag:", layout="wide")
+
+# Plan v14 look: Genpact palette; typography, money figures, status colours and cards follow the
+# TreasuryIQ (TIQ) cockpit. Fonts are bundled in app/static/fonts and declared in .streamlit/config.toml.
+INK, ORANGE, CREAM, MUTED, GRAY, CORAL = (
+    "#181C23",  # Midnight Black
+    "#FFAD28",  # Sunset Orange - primary accent
+    "#FFF2DF",  # Sunrise Cream
+    "#6D706B",  # First Light 03 - muted text on light backgrounds only
+    "#D0CFC8",  # Med Gray
+    "#FF4F59",  # Genpact Coral - only where red means something (overbilling, a gap)
+)
+GREEN = "#1EB885"  # TIQ status-success: validated
+PLOT_FONT = dict(family="DM Sans, system-ui, sans-serif", color=INK, size=13)
+STATUS_CLASS = {
+    "Awaiting review": "awaiting",
+    VALIDATED: "validated",
+    UNRESOLVED: "unresolved",
+    CLOSED: "closed",
+}
 st.markdown(
     """<style>
 .block-container {padding-top: 1.6rem;}
-div[data-testid="stMetricValue"] {font-size: 1.9rem;}
-.quote {background: rgba(255, 196, 0, .18); border-left: 4px solid #f0b400; padding: .55rem .8rem; border-radius: 4px;}
+h1, h2, h3, h4, h5, h6 {letter-spacing: -0.01em;}
+/* TIQ .font-financial: headline money figures in a tabular monospace */
+.st-key-priority_case div[data-testid="stMetricValue"], .kpi .big, .opp .big, .money {
+    font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; letter-spacing: -0.02em;}
+div[data-testid="stMetricValue"] {font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums;}
+div[data-testid="stMetricLabel"] p {color: #6D706B; font-size: .82rem;}
+div[data-testid="stMetric"] {background: #fff; border: 1px solid #E6E2D8; border-radius: .5rem; padding: .7rem .9rem;}
+.quote {background: #FFF2DF; border-left: 3px solid #FFAD28; padding: .55rem .8rem; border-radius: 0 .5rem .5rem 0;}
 .doc {font-family: Georgia, serif; font-size: .9rem; line-height: 1.5; white-space: pre-wrap; max-height: 420px;
-      overflow-y: auto; border: 1px solid rgba(128,128,128,.3); padding: .8rem; border-radius: 6px;}
-mark {background: #ffe066; color: #111; padding: 0 2px;}
-.hero {background: #13304a; color: #fff; border-radius: 12px; padding: 1.4rem 1.6rem 1.3rem; margin-bottom: 1rem;}
-.hero .kicker {font-size: .75rem; letter-spacing: .08em; opacity: .8; text-transform: uppercase; margin-bottom: .4rem;}
-.hero h1 {color: #fff; font-size: 2.1rem; margin: 0 0 .4rem; padding: 0;}
-.hero p {font-size: 1.05rem; opacity: .92; margin: 0 0 .8rem;}
-.hero .strap {font-size: .9rem; opacity: .75; border-top: 1px solid rgba(255,255,255,.2); padding-top: .7rem;}
-.kpi {border: 1px solid rgba(128,128,128,.3); border-top: 4px solid; border-radius: 10px; padding: .8rem 1.1rem;}
-.kpi .tag, .opp .tag {font-size: .78rem; letter-spacing: .04em; opacity: .75; text-transform: uppercase;}
-.kpi .big {font-size: 1.9rem; font-weight: 700;}
-.kpi .note {font-size: .82rem; opacity: .7;}
-.kpi.det {border-top-color: #2f6fb3;} .kpi.det .big {color: #2f6fb3;}
-.kpi.val {border-top-color: #1e9e4a;} .kpi.val .big {color: #1e9e4a;}
-.kpi.rec {border-top: 4px dashed #9a9a9a;} .kpi.rec .big {color: #8a8a8a; font-size: 1.5rem; padding: .25rem 0;}
+      overflow-y: auto; border: 1px solid #E6E2D8; background: #fff; padding: .8rem; border-radius: .5rem;}
+mark {background: rgba(255,173,40,.42); color: #181C23; padding: 0 2px; border-radius: 2px;}
+.hero {background: #181C23; color: #fff; border-radius: .75rem; padding: 1.4rem 1.6rem 1.3rem; margin-bottom: 1rem;
+       border: 1px solid #282A27; box-shadow: inset 0 3px 0 #FFAD28;}
+.hero .kicker {font-size: .75rem; letter-spacing: .1em; color: #FFAD28; font-weight: 600; text-transform: uppercase;
+               margin-bottom: .4rem;}
+.hero h1 {color: #fff; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 2.1rem; margin: 0 0 .4rem;
+          padding: 0;}
+.hero p {font-size: 1.05rem; color: #fff; margin: 0 0 .8rem;}
+.hero .strap {font-size: .9rem; color: #D0CFC8; border-top: 1px solid #282A27; padding-top: .7rem;}
+.kpi {background: #fff; border: 1px solid #E6E2D8; border-top: 4px solid; border-radius: .5rem; padding: .8rem 1.1rem;}
+.kpi .tag, .opp .tag {font-size: .74rem; letter-spacing: .08em; color: #6D706B; font-weight: 600;
+                      text-transform: uppercase;}
+.kpi .big {font-size: 1.85rem; font-weight: 600; color: #181C23;}
+.kpi .note {font-size: .82rem; color: #6D706B;}
+.kpi.det {border-top-color: #FFAD28;}
+.kpi.val {border-top-color: #1EB885;}
+.kpi.rec {border-top: 4px dashed #D0CFC8; background: #FCFBF8;}
+.kpi.rec .big {color: #6D706B; font-family: 'DM Sans', sans-serif; font-size: 1.45rem; padding: .25rem 0;}
 .stages {display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin-bottom: 1rem;}
-.stage {display: flex; gap: .6rem; align-items: flex-start; border: 1px solid rgba(47,111,179,.45);
-        background: rgba(47,111,179,.07); border-radius: 10px; padding: .7rem .8rem; font-size: .9rem;}
-.stage span {font-size: .8rem; opacity: .75;}
-.stage .n {background: #2f6fb3; color: #fff; border-radius: 50%; min-width: 1.6rem; height: 1.6rem;
-           display: flex; align-items: center; justify-content: center; font-weight: 700;}
-.stage.pilot {border: 1px dashed rgba(128,128,128,.6); background: transparent;}
-.stage.pilot .n {background: #9a9a9a;}
+.stage {display: flex; gap: .6rem; align-items: flex-start; border: 1px solid rgba(255,173,40,.55);
+        background: #FFF8EE; border-radius: .5rem; padding: .7rem .8rem; font-size: .9rem;}
+.stage span {font-size: .8rem; color: #6D706B;}
+.stage .n {background: #181C23; color: #FFAD28; border-radius: 50%; min-width: 1.6rem; height: 1.6rem;
+           display: flex; align-items: center; justify-content: center; font-weight: 700;
+           font-family: 'JetBrains Mono', monospace;}
+.stage.pilot {border: 1px dashed #D0CFC8; background: transparent;}
+.stage.pilot .n {background: #D0CFC8; color: #181C23;}
 @media (max-width: 800px) {.stages {grid-template-columns: 1fr 1fr;}}
-.opp {border: 1px solid rgba(128,128,128,.3); border-radius: 10px; padding: 1rem 1.2rem;}
-.opp .big {font-size: 2rem; font-weight: 700; color: #1e9e4a;}
-.disclose {font-size: .72rem; font-weight: 700; letter-spacing: .1em; color: #8a5a00; background: rgba(240,180,0,.14);
-           border: 1px solid rgba(240,180,0,.45); border-radius: 6px; padding: .3rem .7rem; margin-bottom: .8rem;
+.opp {background: #fff; border: 1px solid #E6E2D8; border-left: 4px solid #FFAD28; border-radius: .5rem;
+      padding: 1rem 1.2rem;}
+.opp .big {font-size: 2rem; font-weight: 600; color: #181C23;}
+.disclose {font-size: .72rem; font-weight: 700; letter-spacing: .1em; color: #7A4A00; background: #FFF2DF;
+           border: 1px solid rgba(255,173,40,.7); border-radius: 999px; padding: .3rem .8rem; margin-bottom: .8rem;
            display: inline-block;}
+/* TIQ status pills: tinted fill, coloured border, dark text */
+.pill {display: inline-block; font-size: .76rem; font-weight: 600; line-height: 1.5; padding: .05rem .6rem;
+       border-radius: 999px; border: 1px solid; white-space: nowrap; vertical-align: middle;}
+.pill.awaiting {color: #181C23; background: #FFF2DF; border-color: #FFAD28;}
+.pill.validated {color: #0B6E4F; background: rgba(30,184,133,.12); border-color: #1EB885;}
+.pill.unresolved {color: #7A4A00; background: rgba(245,117,25,.10); border-color: #F57519;}
+.pill.closed {color: #4A4D49; background: #F4F3EF; border-color: #D0CFC8;}
+.pill.over {color: #B3121C; background: rgba(255,79,89,.10); border-color: #FF4F59;}
+section[data-testid="stSidebar"] {border-right: 1px solid #E6E2D8;}
 </style>""",
     unsafe_allow_html=True,
 )
+
+
+def status_pill(status: str) -> str:
+    return f"<span class='pill {STATUS_CLASS.get(status, 'awaiting')}'>{html.escape(status)}</span>"
+
+
+def style_fig(fig: go.Figure) -> go.Figure:
+    """Apply the app font and a quiet grid to a Plotly figure."""
+    return (
+        fig.update_layout(
+            font=PLOT_FONT,
+            title_font=dict(family="Outfit, sans-serif", size=15, color=INK),
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+        )
+        .update_xaxes(gridcolor="#EFEDE6", zeroline=False)
+        .update_yaxes(gridcolor="#EFEDE6", zeroline=False)
+    )
 
 
 # ---------------------------------------------------------------- helpers
@@ -306,12 +365,13 @@ invoiced, but what we should have invoiced, and what happened to the difference.
             iter(f.evidence.values())
         )
         st.markdown("##### Priority case")
-        with st.container(border=True):
+        with st.container(border=True, key="priority_case"):
             left, right = st.columns([3, 2], gap="large")
             with left:
                 st.markdown(
-                    f"**{CAUSE_LABEL[f.root_cause]}** · {f.customer_name} · {f.contract_id} · {f.sku} · "
-                    f"{review_status(f, decisions)}"
+                    f"**{CAUSE_LABEL[f.root_cause]}** · {html.escape(f.customer_name)} · {f.contract_id} · "
+                    f"{f.sku} · {status_pill(review_status(f, decisions))}",
+                    unsafe_allow_html=True,
                 )
                 m = st.columns(3)
                 m[0].metric("Contract price", f"${f.expected_unit_price_latest}")
@@ -348,7 +408,7 @@ invoiced, but what we should have invoiced, and what happened to the difference.
             ),
             hide_index=True,
             width="stretch",
-            column_config={"Amount": st.column_config.NumberColumn(format="$%.2f")},
+            column_config={"Amount": st.column_config.NumberColumn(format="dollar")},
         )
         q1, q2 = st.columns(2)
         q1.page_link(
@@ -431,7 +491,7 @@ def show_finding(f) -> None:
             x=g["invoice_date"],
             y=g["expected_unit_price"].astype(float),
             name="Contract price",
-            line=dict(shape="hv", width=3, color="#2f6fb3"),
+            line=dict(shape="hv", width=3, color=INK),
         )
     )
     fig.add_trace(
@@ -439,10 +499,10 @@ def show_finding(f) -> None:
             x=g["invoice_date"],
             y=g["invoiced_unit_price"].astype(float),
             name="Billed price",
-            line=dict(shape="hv", width=3, dash="dot", color="#d9534f"),
+            line=dict(shape="hv", width=3, dash="dot", color=CORAL),
         )
     )
-    fig.update_layout(
+    style_fig(fig).update_layout(
         title=f"{f.sku}: contract vs billed unit price - the gap is the money",
         height=340,
         margin=dict(l=10, r=10, t=40, b=10),
@@ -547,12 +607,14 @@ def findings_tab() -> None:
     left, right = st.columns(2)
     by_cause = u.groupby("root_cause")["amount"].sum().sort_values()
     left.plotly_chart(
-        go.Figure(
-            go.Bar(
-                x=by_cause.values,
-                y=[CAUSE_LABEL[i] for i in by_cause.index],
-                orientation="h",
-                marker_color="#2f6fb3",
+        style_fig(
+            go.Figure(
+                go.Bar(
+                    x=by_cause.values,
+                    y=[CAUSE_LABEL[i] for i in by_cause.index],
+                    orientation="h",
+                    marker_color=ORANGE,
+                )
             )
         ).update_layout(
             title="Leakage by root cause (USD)", height=320, margin=dict(l=10, r=10, t=40, b=10)
@@ -561,8 +623,10 @@ def findings_tab() -> None:
     )
     by_cust = u.groupby("customer_name")["amount"].sum().sort_values().tail(8)
     right.plotly_chart(
-        go.Figure(
-            go.Bar(x=by_cust.values, y=by_cust.index, orientation="h", marker_color="#2f6fb3")
+        style_fig(
+            go.Figure(
+                go.Bar(x=by_cust.values, y=by_cust.index, orientation="h", marker_color=ORANGE)
+            )
         ).update_layout(
             title="Top customers by leakage (USD)",
             height=320,
@@ -599,9 +663,9 @@ def findings_tab() -> None:
         hide_index=True,
         width="stretch",
         column_config={
-            "amount": st.column_config.NumberColumn("Amount (USD)", format="$%.2f"),
+            "amount": st.column_config.NumberColumn("Amount (USD)", format="dollar"),
             "recoverable_estimate": st.column_config.NumberColumn(
-                "Illustrative recoverable (USD)", format="$%.2f"
+                "Illustrative recoverable (USD)", format="dollar"
             ),
             "extraction_confidence": st.column_config.ProgressColumn(
                 "Term confidence", min_value=0, max_value=1
@@ -865,7 +929,10 @@ def page_review() -> None:
             else:
                 pick = st.selectbox("Finding", [finding_label(f) for f in queue], key="review_pick")
                 f = queue[[finding_label(x) for x in queue].index(pick)]
-                st.markdown(f"**{f.headline}**")
+                st.markdown(
+                    f"**{html.escape(f.headline)}** {status_pill(review_status(f, decisions))}",
+                    unsafe_allow_html=True,
+                )
                 k = st.columns([1, 1.7, 0.8, 2])
                 k[0].metric("Amount", usd(f.amount))
                 k[1].metric("Root cause", CAUSE_LABEL[f.root_cause])
@@ -986,7 +1053,7 @@ def page_impact() -> None:
                 x=[float(detected), float(validated_usd)],
                 y=["Detected", "Validated"],
                 orientation="h",
-                marker_color=["#2f6fb3", "#1e9e4a"],
+                marker_color=[ORANGE, GREEN],
                 text=[usd(detected), usd(validated_usd)],
                 textposition="auto",
             )
@@ -996,7 +1063,7 @@ def page_impact() -> None:
             margin=dict(l=10, r=10, t=40, b=10),
             yaxis=dict(autorange="reversed"),
         )
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(style_fig(fig), width="stretch")
     over = [f for f in findings if f.root_cause == "OVERBILLING"]
     if over:
         st.info(
@@ -1034,22 +1101,22 @@ def page_impact() -> None:
 # ---------------------------------------------------------------- End-to-End Flow
 FLOW_DOT = """digraph G {
   rankdir=TB; bgcolor="transparent"; nodesep=0.35; ranksep=0.35;
-  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#9bb7d4",
-        fillcolor="#e5f3ff", fontcolor="#0b3d6e", width=2.6];
-  edge [color="#8f8f8f", fontname="Helvetica", fontsize=10, fontcolor="#0b3d6e"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#FFAD28",
+        fillcolor="#FFF8EE", fontcolor="#181C23", width=2.6];
+  edge [color="#6D706B", fontname="Helvetica", fontsize=10, fontcolor="#181C23"];
   a [label="Contract terms and amendments"]; b [label="Orders and usage"];
   c [label="Invoices, credits and payments"];
   d [label="Ingest and validate data"]; e [label="AI extracts contractual terms"];
   f [label="Verify quoted evidence\\nand required fields"];
-  g [label="Terms and data reliable?", shape=diamond, fillcolor="#f5faff", style="filled,dashed", width=2.2];
+  g [label="Terms and data reliable?", shape=diamond, fillcolor="#FFFFFF", style="filled,dashed", width=2.2];
   h [label="Human review queue"]; i [label="Deterministic financial calculation"];
   j [label="Compare expected vs billed"]; k [label="Prioritised potential\\nleakage findings"];
   l [label="Finance validates discrepancy"];
-  m [label="Recovery action justified?", shape=diamond, fillcolor="#f5faff", style="filled,dashed", width=2.2];
+  m [label="Recovery action justified?", shape=diamond, fillcolor="#FFFFFF", style="filled,dashed", width=2.2];
   n [label="Resolve, dispute or close case"];
-  o [label="Correct billing or\\ninitiate recovery", fillcolor="#f2f2f2", fontcolor="#555555", style="rounded,filled,dashed"];
-  p [label="Track invoice, receivable\\nand cash receipt", fillcolor="#f2f2f2", fontcolor="#555555", style="rounded,filled,dashed"];
-  q [label="Measure validated value\\nand cash recovered", fillcolor="#f2f2f2", fontcolor="#555555", style="rounded,filled,dashed"];
+  o [label="Correct billing or\\ninitiate recovery", fillcolor="#F4F3EF", fontcolor="#4A4D49", style="rounded,filled,dashed"];
+  p [label="Track invoice, receivable\\nand cash receipt", fillcolor="#F4F3EF", fontcolor="#4A4D49", style="rounded,filled,dashed"];
+  q [label="Measure validated value\\nand cash recovered", fillcolor="#F4F3EF", fontcolor="#4A4D49", style="rounded,filled,dashed"];
   {rank=same; a; b; c}
   a -> d; b -> d; c -> d; d -> e -> f -> g;
   g -> h [label=" No"]; g -> i [label=" Yes"];
@@ -1083,7 +1150,7 @@ def page_flow() -> None:
     left, right = st.columns([3, 2])
     with left:
         st.graphviz_chart(FLOW_DOT, width="stretch")
-        st.caption("Blue boxes: built in the PoC. Grey dashed boxes: future / pilot scope.")
+        st.caption("Cream boxes: built in the PoC. Grey dashed boxes: future / pilot scope.")
     with right:
         st.markdown("**Where each step lives**")
         st.table(

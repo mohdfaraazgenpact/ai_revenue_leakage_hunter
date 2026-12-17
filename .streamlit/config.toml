@@ -1,5 +1,84 @@
 [server]
 headless = true
+# Serves app/static/ (the bundled fonts) so the demo needs no internet.
+enableStaticServing = true
 
 [browser]
 gatherUsageStats = false
+
+# Plan v14: Genpact palette with the TreasuryIQ (TIQ) cockpit's typography and card style.
+# Colours: Midnight Black #181C23, Sunset Orange #FFAD28, Sunrise Cream #FFF2DF,
+# First Light 03 #6D706B, Med Gray #D0CFC8, Coral #FF4F59 (only where red means something).
+[theme]
+base = "light"
+primaryColor = "#181C23"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#FFF8EE"
+textColor = "#181C23"
+linkColor = "#9A5B00"
+borderColor = "#E6E2D8"
+baseRadius = "0.5rem"
+font = "DM Sans"
+headingFont = "Outfit"
+codeFont = "JetBrains Mono"
+chartCategoricalColors = ["#FFAD28", "#181C23", "#6D706B", "#1EB885", "#FF4F59"]
+
+[[theme.fontFaces]]
+family = "DM Sans"
+url = "app/static/fonts/dm-sans-latin-400-normal.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "DM Sans"
+url = "app/static/fonts/dm-sans-latin-500-normal.woff2"
+weight = 500
+
+[[theme.fontFaces]]
+family = "DM Sans"
+url = "app/static/fonts/dm-sans-latin-600-normal.woff2"
+weight = 600
+
+[[theme.fontFaces]]
+family = "DM Sans"
+url = "app/static/fonts/dm-sans-latin-700-normal.woff2"
+weight = 700
+
+[[theme.fontFaces]]
+family = "Outfit"
+url = "app/static/fonts/outfit-latin-400-normal.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Outfit"
+url = "app/static/fonts/outfit-latin-500-normal.woff2"
+weight = 500
+
+[[theme.fontFaces]]
+family = "Outfit"
+url = "app/static/fonts/outfit-latin-600-normal.woff2"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Outfit"
+url = "app/static/fonts/outfit-latin-700-normal.woff2"
+weight = 700
+
+[[theme.fontFaces]]
+family = "JetBrains Mono"
+url = "app/static/fonts/jetbrains-mono-latin-400-normal.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "JetBrains Mono"
+url = "app/static/fonts/jetbrains-mono-latin-500-normal.woff2"
+weight = 500
+
+[[theme.fontFaces]]
+family = "JetBrains Mono"
+url = "app/static/fonts/jetbrains-mono-latin-600-normal.woff2"
+weight = 600
+
+[[theme.fontFaces]]
+family = "JetBrains Mono"
+url = "app/static/fonts/jetbrains-mono-latin-700-normal.woff2"
+weight = 700

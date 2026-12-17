@@ -167,7 +167,7 @@ def main() -> None:
                 page,
                 page.locator(".disclose"),
                 page.locator("h1").first,
-                page.get_by_text("Blue boxes: built in the PoC", exact=False),
+                page.get_by_text("Cream boxes: built in the PoC", exact=False),
             ),
             ["End-to-End Business Flow", "Pilot"],
         )
