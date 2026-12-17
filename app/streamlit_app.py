@@ -311,7 +311,13 @@ invoiced, but what we should have invoiced, and what happened to the difference.
     validated_usd = sum((f.amount for f in validated), Decimal("0"))
     k = st.columns(3)
     for col, cls, tag, value, note in (
-        (k[0], "det", "Potential leakage", usd(detected), f"Detected · {len(under)} findings"),
+        (
+            k[0],
+            "det",
+            "Potential leakage",
+            usd(detected),
+            f"Detected · {len(under)} underbilling findings",
+        ),
         (
             k[1],
             "val",
@@ -413,7 +419,10 @@ invoiced, but what we should have invoiced, and what happened to the difference.
         q1, q2 = st.columns(2)
         q1.page_link(
             PAGES["review"],
-            label=f"All {len(findings)} findings and {summary['lines_needing_review']} lines held for review",
+            label=(
+                f"All {len(findings)} findings ({len(under)} underbilling, {len(findings) - len(under)} "
+                f"overbilling) and {summary['lines_needing_review']} lines held for review"
+            ),
             icon=":material/fact_check:",
         )
         q2.caption(
@@ -480,6 +489,15 @@ invoiced, but what we should have invoiced, and what happened to the difference.
 def show_finding(f) -> None:
     st.subheader(f.headline)
     st.write(f.narrative)
+    if f.root_cause != "OVERBILLING":
+        st.info(
+            f"**Two different measures.** Potential underbilling **USD {f.amount:,.2f}** is the full calculated "
+            f"gap on {f.line_count} invoice lines. Illustrative recoverable **USD {f.recoverable_estimate:,.2f}** "
+            f"({f.recoverability:.1%}) applies generic age weights: 100% / 60% / 20% for invoices up to 12 / 24 / "
+            "older months before the end of the data period. The weights aren't validated by Finance or Legal, "
+            "and neither figure is cash.",
+            icon=":material/info:",
+        )
     st.caption(f"Explanation: {f.explanation_source} · {f.guardrail_note}")
 
     g = lines[(lines["contract_id"] == f.contract_id) & (lines["sku"] == f.sku)].sort_values(
@@ -905,12 +923,17 @@ def page_review() -> None:
     c[1].metric("Validated", statuses.count(VALIDATED))
     c[2].metric("Unresolved", statuses.count(UNRESOLVED))
     c[3].metric("Closed", statuses.count(CLOSED))
+    st.caption(
+        f"{len(findings)} findings: {len(under)} potential underbilling and {len(findings) - len(under)} "
+        "potential overbilling, reported separately and never netted."
+    )
 
     review = lines[lines["status"].isin(["REVIEW", "DUPLICATE"])]
+    n_dup = int((review["status"] == "DUPLICATE").sum())
     tabs = st.tabs(
         [
             f"Findings to validate ({len(findings)})",
-            f"Data exceptions ({len(review)})",
+            f"Data exceptions ({len(review) - n_dup} held, {n_dup} duplicates)",
             "Decision audit log",
         ]
     )
@@ -955,8 +978,10 @@ def page_review() -> None:
                 r1, r2, r3 = st.columns([1, 2, 1.4])
                 reviewer = r1.text_input("Reviewer", value="Demo reviewer")
                 reason = r2.text_input("Reason / comment")
-                decision = r3.radio("Decision", [VALIDATED, UNRESOLVED, CLOSED])
-                if st.button("Record decision", type="primary"):
+                decision = r3.radio("Decision", [VALIDATED, UNRESOLVED, CLOSED], index=None)
+                if decision is None:
+                    st.caption("Choose a decision to enable **Record decision**.")
+                if st.button("Record decision", type="primary", disabled=decision is None):
                     row = pd.DataFrame(
                         [
                             {
