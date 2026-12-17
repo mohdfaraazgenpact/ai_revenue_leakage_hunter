@@ -1,0 +1,15 @@
+{
+  "provider": "claude_code",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "explain_finding.v1",
+  "created_utc": "2026-12-17T09:00:39.346918+00:00",
+  "meta": {
+    "models_used": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "duration_ms": 7498,
+    "session_id": "362543d9-b1b3-4c67-ba46-08ef7c5e925e"
+  },
+  "response": "{\"headline\": \"Silverline Pumps: escalation never applied, potential underbilling on MFG-1003\", \"narrative\": \"Contract C-2028 sets the MFG-1003 price at USD 111.00 per unit (Clause A.2) and requires it to rise by 2.5%, compounding, on each anniversary of the Effective Date (Clause 4.2). Billing never applied this escalation, so 20 invoice lines from 2024-05-15 to 2025-12-15 were billed at USD 111.00 instead of the latest expected USD 116.62. This represents potential underbilling of USD 44,106.02, of which an estimated USD 39,607.21 is recoverable. The suggested owner is Pricing & Billing Master Data, and a human must approve any action.\", \"rebill_note_subject\": \"Internal review: potential underbilling F-006 \\u2013 Silverline Pumps Ltd (C-2028)\", \"rebill_note_body\": \"INTERNAL \\u2013 NOT FOR CUSTOMER. Approval required before any action.\\n\\nCustomer: Silverline Pumps Ltd | Contract: C-2028 | SKU: MFG-1003\\nIssue: The contractual annual price escalation was never applied in billing (MISSED_ESCALATION).\\nBasis: Clause A.2 (USD 111.00 per unit); Clause 4.2 (2.5% annual compounding increase).\\nCalculation: USD 111.00 (base price) x (1 + 2.5%) [2024-05-01] x (1 + 2.5%) [2025-05-01] = USD 116.62.\\nScope: 20 invoice lines, 2024-05-15 to 2025-12-15; latest billed price USD 111.00.\\nPotential underbilling: USD 44,106.02. Estimated recoverable: USD 39,607.21.\\nProposed action (owner: Pricing & Billing Master Data): Load the escalated Unit Price into the billing price master effective 2024-05-01 (first affected invoice 2024-05-15). Prepare a supplementary invoice for the under-billed lines for approval.\"}"
+}

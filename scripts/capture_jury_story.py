@@ -212,7 +212,7 @@ def main() -> None:
             page,
             "05_finding_F003_money_reveal.png",
             union(page, sel, h3, chart),
-            ["Meridian Freightways Inc (contract C-2003)", "82,107.94"],
+            ["Meridian Freightways", "Billing kept the old price", "82,107.94"],
         )
         ev = panel.get_by_text("Contract evidence", exact=True).last
         lines = panel.locator('[data-testid="stDataFrame"]').last

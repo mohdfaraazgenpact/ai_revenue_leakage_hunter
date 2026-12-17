@@ -1,0 +1,15 @@
+{
+  "provider": "claude_code",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "explain_finding.v1",
+  "created_utc": "2026-12-17T09:00:23.664475+00:00",
+  "meta": {
+    "models_used": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "duration_ms": 9444,
+    "session_id": "45161c2d-f70a-42d3-af09-e8ade37dcf46"
+  },
+  "response": "{\"headline\": \"Potential underbilling on Meridian Freightways LOG-3003 after amendment price not applied\", \"narrative\": \"A signed amendment (clause AM1.1, page 4) set the LOG-3003 Unit Price at USD 12.00 effective 29 September 2024, replacing the USD 11.25 in Schedule A (clause A.1, page 3). Billing kept the old price, which is a potential underbilling across 15 invoice lines for 2024-10-25 to 2025-12-25, totalling USD 82,107.94, with USD 77,674.11 estimated as recoverable. Clause 4.2 (page 1) adds a 2.5% annual increase effective each June 1, commencing 1 June 2025, so the latest expected price is USD 12.30 against USD 11.53 billed. Contract Administration should confirm the amendment is countersigned before any rebill is prepared.\", \"rebill_note_subject\": \"Internal review: F-003 potential underbilling, Meridian Freightways Inc (C-2003, LOG-3003)\", \"rebill_note_body\": \"Internal note, not for customer. Human approval required before any action.\\n\\nFinding F-003: Meridian Freightways Inc, contract C-2003, SKU LOG-3003. Root cause: AMENDMENT_NOT_APPLIED. A signed amendment changed the Unit Price but billing kept the old price.\\n\\nBasis: Clause AM1.1 (page 4) sets USD 12.00 per unit from 29 September 2024. Clause A.1 (page 3) shows the prior price of USD 11.25. Clause 4.2 (page 1) applies a 2.5% annual increase from 1 June 2025. Contract calculation: USD 12.00 (AM1) x (1 + 2.5%) [2025-06-01] = USD 12.30. Latest billed price: USD 11.53.\\n\\nImpact: 15 invoice lines, 2024-10-25 to 2025-12-25. Potential underbilling of USD 82,107.94. Estimated recoverable: USD 77,674.11.\\n\\nRequested steps (owner: Contract Administration):\\n1. Confirm the amendment is countersigned.\\n2. Load the amended Unit Price into the price master effective 2024-09-29 (first affected invoice 2024-10-25).\\n3. Prepare a rebill for approval by the billing manager and finance controller.\"}"
+}

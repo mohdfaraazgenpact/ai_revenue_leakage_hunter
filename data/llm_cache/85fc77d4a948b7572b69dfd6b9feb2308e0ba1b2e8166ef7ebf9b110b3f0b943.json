@@ -1,0 +1,15 @@
+{
+  "provider": "claude_code",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "explain_finding.v1",
+  "created_utc": "2026-12-17T09:00:30.588561+00:00",
+  "meta": {
+    "models_used": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "duration_ms": 5769,
+    "session_id": "2a7229f2-4fbe-42c9-bfa2-c957d20e1437"
+  },
+  "response": "{\"headline\": \"Potential underbilling on Silverline Pumps: escalation never applied to MFG-1002\", \"narrative\": \"Contract C-2028 sets the price of MFG-1002 (Hydraulic valve block) at USD 396.25 per unit (clause A.3). Clause 4.2 requires Unit Prices to rise by 2.5%, compounding, on each anniversary of the Effective Date, but this escalation was never applied in billing. As a result, 20 invoice lines from 2024-05-15 to 2025-12-15 show potential underbilling of USD 69,164.22, with an estimated recoverable amount of USD 62,593.62. The latest billed unit price is USD 396.25 against an expected USD 416.31.\", \"rebill_note_subject\": \"F-005 \\u2013 Silverline Pumps Ltd (C-2028) \\u2013 potential underbilling, missed price escalation\", \"rebill_note_body\": \"INTERNAL \\u2013 for review and approval. Not for customer distribution.\\n\\nFinding F-005: Customer Silverline Pumps Ltd, contract C-2028, SKU MFG-1002.\\n\\nIssue: The annual price escalation was not applied in billing. Clause A.3 sets the base price at USD 396.25 per unit. Clause 4.2 requires a 2.5% compounding increase on each anniversary.\\n\\nImpact: 20 invoice lines, 2024-05-15 to 2025-12-15. Potential underbilling is USD 69,164.22. Estimated recoverable is USD 62,593.62. Expected latest unit price is USD 416.31 (USD 396.25 billed).\\n\\nProposed action (owner: Pricing & Billing Master Data): Load the escalated Unit Price into the billing price master effective 2024-05-01 (first affected invoice 2024-05-15). Prepare a supplementary invoice for the under-billed lines for approval.\\n\\nApproval required before any rebilling is issued.\"}"
+}

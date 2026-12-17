@@ -32,17 +32,20 @@ RECOVERABILITY_BASIS = (
 OWNERS = {
     "MISSED_ESCALATION": (
         "Pricing & Billing Master Data",
-        "Load the escalated Unit Price into the billing price master from {first_date}; "
+        "Load the escalated Unit Price into the billing price master effective {effective_date} "
+        "(first affected invoice {first_date}); "
         "prepare a supplementary invoice for the under-billed lines for approval.",
     ),
     "PARTIAL_ESCALATION": (
         "Pricing & Billing Master Data",
-        "Apply the missing anniversary escalation in the price master from {first_date}; "
+        "Apply the missing anniversary escalation in the price master effective {effective_date} "
+        "(first affected invoice {first_date}); "
         "prepare a supplementary invoice for the under-billed lines for approval.",
     ),
     "AMENDMENT_NOT_APPLIED": (
         "Contract Administration",
-        "Load the amended Unit Price into the price master effective {first_date}; "
+        "Load the amended Unit Price into the price master effective {effective_date} "
+        "(first affected invoice {first_date}); "
         "confirm the amendment is countersigned, then prepare a rebill for approval.",
     ),
     "PRICE_BELOW_CONTRACT": (
@@ -93,6 +96,14 @@ def _recoverability(dates: list[date], amounts: list[Decimal], as_of: date) -> D
             Decimal("1") if age_m <= 12 else Decimal("0.6") if age_m <= 24 else Decimal("0.2")
         )
     return (w / total).quantize(Decimal("0.001"))
+
+
+def entitlement_date(terms: ContractTerms, sku: str, first: date, cpi) -> date:
+    """Contractual date the correct price took effect: the later of the anchor (base or amendment)
+    date and the last escalation already in force on the first affected invoice. The price master
+    must change from this date, not from the invoice date."""
+    px = expected_price(terms, sku, first, cpi)
+    return max([px.anchor_date] + [d for d, _ in px.escalations])
 
 
 def _page(v) -> int | None:
@@ -191,7 +202,10 @@ def build_findings(
                 billed_unit_price_latest=last["invoiced_unit_price"],
                 calculation_latest=last["calculation"],
                 owner=owner,
-                recommended_action=action.format(first_date=g.iloc[0]["invoice_date"]),
+                recommended_action=action.format(
+                    first_date=g.iloc[0]["invoice_date"],
+                    effective_date=entitlement_date(terms[cid], sku, dates[0], cpi).isoformat(),
+                ),
                 invoice_line_ids=list(g["invoice_line_id"]),
                 evidence=evidence,
             )

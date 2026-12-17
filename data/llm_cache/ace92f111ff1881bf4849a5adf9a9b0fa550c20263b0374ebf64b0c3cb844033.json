@@ -1,0 +1,15 @@
+{
+  "provider": "claude_code",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "explain_finding.v1",
+  "created_utc": "2026-12-17T09:00:52.381457+00:00",
+  "meta": {
+    "models_used": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "duration_ms": 5281,
+    "session_id": "d3c3b819-44f0-4f2c-b257-b6e939525110"
+  },
+  "response": "{\"headline\": \"Missed 4.5% escalation causes potential underbilling on Polaris Mesh Labs HTC-2005\", \"narrative\": \"Contract C-2029 sets the HTC-2005 Sensor module price at USD 36.00 per unit (Clause A.2) and provides an annual 4.5% increase effective each January 1, starting January 1, 2025 (Clause 4.2). The escalation was never applied in billing, so 12 invoice lines from 2025-01-20 to 2025-12-20 were billed at USD 36.00 instead of the expected USD 37.62. This results in potential underbilling of USD 27,368.28, all of which is estimated to be recoverable. The suggested owner is Pricing & Billing Master Data.\", \"rebill_note_subject\": \"F-008 \\u2013 Potential underbilling, Polaris Mesh Labs Inc (C-2029, HTC-2005) \\u2013 rebilling review\", \"rebill_note_body\": \"INTERNAL \\u2013 for review and approval; not for customer distribution.\\n\\nCustomer: Polaris Mesh Labs Inc | Contract: C-2029 | SKU: HTC-2005\\nRoot cause: Missed escalation \\u2013 the contractual annual price escalation was never applied in billing.\\n\\nBasis: Clause A.2 (p.3) sets the price at USD 36.00 per unit. Clause 4.2 (p.1) provides a 4.5% annual increase effective each January 1, commencing January 1, 2025. Calculation: USD 36.00 (base price) x (1 + 4.5%) [2025-01-01] = USD 37.62.\\n\\nImpact: 12 invoice lines, 2025-01-20 to 2025-12-20, billed at USD 36.00 vs expected USD 37.62. Potential underbilling: USD 27,368.28; estimated recoverable: USD 27,368.28.\\n\\nProposed action (owner: Pricing & Billing Master Data): Load the escalated Unit Price into the billing price master effective 2025-01-01 (first affected invoice 2025-01-20), and prepare a supplementary invoice for the under-billed lines for approval.\"}"
+}

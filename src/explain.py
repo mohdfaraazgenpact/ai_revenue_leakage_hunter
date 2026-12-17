@@ -71,9 +71,14 @@ def allowed_numbers(fx: dict) -> set[str]:
     return {_norm(t) for t in NUM.findall(json.dumps(fx, default=str))} | {"1"}
 
 
+LIST_MARKER = re.compile(r"(?m)^\s*\d{1,2}[.)]\s")
+
+
 def guardrail(exp: Explanation, fx: dict) -> list[str]:
+    """Numbers in the LLM text that are not in the finding facts. Numbered-list markers at the start of a
+    line ("2. Load the price...") are step numbers, not figures, so they are ignored."""
     allowed = allowed_numbers(fx)
-    text = " ".join(exp.model_dump().values())
+    text = " ".join(LIST_MARKER.sub("", v) for v in exp.model_dump().values())
     return sorted({t for t in (_norm(x) for x in NUM.findall(text)) if t not in allowed})
 
 

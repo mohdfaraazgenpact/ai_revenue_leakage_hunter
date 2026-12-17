@@ -418,6 +418,8 @@ Answer: Mentor feedback: yes (see question 70). Preliminary judging feedback: [B
 - price master effective 2024-10-25 against an amendment effective 2024-09-29
 - 23 findings in the run summary against 24 shown in the review queue
 
+All three are fixed in the app on 17 Dec 2026 (branch `ai_revenue_leakage_hunter_v6_ui_theme`, plan v15). Each finding now explains potential underbilling against the illustrative recoverable estimate. The recommended action uses the contractual effective date, with the first affected invoice in brackets. Every page says which findings it counts (23 underbilling + 1 overbilling = 24). The submitted recording still shows the earlier screens.
+
 **79. Are there competing submissions addressing similar problems?**
 Answer: [Builder to confirm. Nine other ideas are shortlisted; their topics aren't known.]
 

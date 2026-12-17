@@ -1,0 +1,15 @@
+{
+  "provider": "claude_code",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "explain_finding.v1",
+  "created_utc": "2026-12-17T09:01:47.112280+00:00",
+  "meta": {
+    "models_used": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "duration_ms": 5400,
+    "session_id": "1fd36b2e-c29c-484a-8faf-3802560bf69c"
+  },
+  "response": "{\"headline\": \"Potential underbilling on Granite Bay MFG-1001: second escalation not applied\", \"narrative\": \"Contract C-2025 sets MFG-1001 at USD 89.75 per unit (Clause A.1) and escalates Schedule A prices at 3% per annum on each May 1 anniversary, starting May 1, 2024 (Clause 13.4). Billing appears to have applied only some of these escalations, so the latest billed unit price is USD 92.44 versus an expected USD 95.22. This affects 8 invoice lines from 2025-05-25 to 2025-12-25 and represents potential underbilling of USD 13,977.84, all of which is estimated as recoverable. The suggested owner is Pricing & Billing Master Data.\", \"rebill_note_subject\": \"F-016 Internal review: potential underbilling, Granite Bay Fasteners Inc (C-2025, MFG-1001)\", \"rebill_note_body\": \"INTERNAL - not for customer. Human approval required before any action.\\n\\nCustomer: Granite Bay Fasteners Inc | Contract: C-2025 | SKU: MFG-1001\\nIssue: Potential underbilling. Only some contractual anniversary escalations were applied in billing.\\nBasis: Clause A.1 (USD 89.75 per unit); Clause 13.4 (3% per annum escalation, first on May 1, 2024, then each anniversary).\\nContract calculation: USD 89.75 (base price) x (1 + 3%) [2024-05-01] x (1 + 3%) [2025-05-01] = USD 95.22.\\nBilled unit price: USD 92.44 vs expected USD 95.22.\\nScope: 8 invoice lines, 2025-05-25 to 2025-12-25.\\nAmount: USD 13,977.84 (estimated recoverable: USD 13,977.84).\\nProposed actions for approval: (1) Pricing & Billing Master Data to apply the missing escalation in the price master effective 2025-05-01 (first affected invoice 2025-05-25). (2) Prepare a supplementary invoice for the under-billed lines for review and approval.\"}"
+}

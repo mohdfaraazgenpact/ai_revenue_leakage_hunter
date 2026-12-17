@@ -1,0 +1,15 @@
+{
+  "provider": "claude_code",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "explain_finding.v1",
+  "created_utc": "2026-12-17T09:01:18.675148+00:00",
+  "meta": {
+    "models_used": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "duration_ms": 5139,
+    "session_id": "4687fff9-f192-4d27-9fc0-79fa259842ec"
+  },
+  "response": "{\"headline\": \"Potential underbilling on Silverline Pumps: escalation never applied to MFG-1005\", \"narrative\": \"Contract C-2028 sets the MFG-1005 Servo motor unit price at USD 593.00 per unit (Clause A.1). Clause 4.2 requires Schedule A Unit Prices to rise by 2.5%, compounding, on each anniversary of the Effective Date. This escalation was never applied in billing, so 20 invoice lines from 2024-05-15 to 2025-12-15 still show USD 593.00 instead of the latest expected USD 623.02. This is a potential underbilling of USD 22,246.10, of which USD 19,954.75 is estimated as recoverable.\", \"rebill_note_subject\": \"Internal review: F-012 potential underbilling, Silverline Pumps Ltd (C-2028)\", \"rebill_note_body\": \"Finding: F-012 | Customer: Silverline Pumps Ltd | Contract: C-2028 | SKU: MFG-1005\\n\\nIssue: The contractual annual price escalation was never applied in billing, resulting in potential underbilling of USD 22,246.10 (estimated recoverable: USD 19,954.75) across 20 invoice lines, 2024-05-15 to 2025-12-15.\\n\\nBasis: Clause A.1 (page 1) sets the price at USD 593.00 per unit. Clause 4.2 (page 1) provides for a 2.5% compounding upward adjustment on each anniversary. Calculation: USD 593.00 (base price) x (1 + 2.5%) [2024-05-01] x (1 + 2.5%) [2025-05-01] = USD 623.02. Latest billed price: USD 593.00.\\n\\nSuggested owner: Pricing & Billing Master Data.\\n\\nRecommended action, subject to human approval: Load the escalated Unit Price into the billing price master effective 2024-05-01 (first affected invoice 2024-05-15). Prepare a supplementary invoice for the under-billed lines for review and approval. Nothing is sent to the customer until approved.\"}"
+}

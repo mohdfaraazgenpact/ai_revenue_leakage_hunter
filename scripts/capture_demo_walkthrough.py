@@ -206,14 +206,14 @@ def main() -> None:
                 "headline": box(h3),
                 "narrative": box(
                     pnl.locator('[data-testid="stMarkdownContainer"]')
-                    .filter(has_text="has a potential underbilling of USD")
+                    .filter(has_text="Billing kept the old price")
                     .last
                 ),
                 "chart": box(chart),
                 # Jun 2025 onwards: the escalation applied to the old price (plotly layout is fixed)
                 "escalation": frac(box(chart), 0.62, 0.12, 0.37, 0.75),
             },
-            ["Meridian Freightways Inc (contract C-2003)", "82,107.94"],
+            ["Meridian Freightways", "Billing kept the old price", "82,107.94"],
         )
         ev_head = pnl.get_by_text("Contract evidence", exact=True).last
         lines = pnl.locator('[data-testid="stDataFrame"]').last
