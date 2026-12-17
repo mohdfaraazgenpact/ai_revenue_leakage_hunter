@@ -192,166 +192,227 @@ def place(shape, x=None, y=None, w=None, h=None):
 TL = {"anchor": MSO_ANCHOR.TOP, "align": PP_ALIGN.LEFT}
 
 
+# ------------------------------------------------------------------ shared motifs from slide 2 (build_pitch_deck.py)
+def dot_head(slide, x, y, n, text, w):
+    """Orange numbered dot + muted caps header, as on slide 2."""
+    dot = slide.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x), Inches(y), Inches(0.4), Inches(0.4))
+    fill(dot, ORANGE)
+    dot.text_frame.margin_left = dot.text_frame.margin_right = Inches(0)
+    write(dot, [[(str(n), 16, True, BLACK)]], anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER)
+    textbox(
+        slide, x + 0.55, y, w - 0.55, 0.4, [[(text, 16, True, MUTED)]], anchor=MSO_ANCHOR.MIDDLE
+    )
+
+
+def rounded(slide, x, y, w, h, color, line=None, width=0.75, dash=False):
+    r = box(slide, x, y, w, h, color, line, width, dash, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+    r.adjustments[0] = 0.08
+    return r
+
+
+def rule(slide, x1, y, x2, color=BLACK, width=1.5):
+    return line(slide, x1, y, x2, y, color, width)
+
+
+def plain(lines, size=16, gap=6):
+    return [{"runs": [(t, size, False, BLACK)], "space_after": gap} for t in lines]
+
+
 # ------------------------------------------------------------------ S3 Where Hunter fits
 s3 = light_slide("Where Hunter fits in order-to-cash")
 textbox(
     s3,
     X0,
-    1.45,
+    1.38,
     W,
     0.4,
     [
         [
             (
-                "For enterprises with negotiated B2B contracts, escalations and amendments, "
-                "and billing run from a price master.",
+                "Built for enterprises with negotiated B2B contracts, annual increases and amendments, "
+                "billed from a price master.",
                 16,
                 False,
                 MUTED,
-                True,
             )
         ]
     ],
 )
 stages = [
-    ("Contract & pricing", "CLM / CPQ", True),
+    ("Contract", "CLM / CPQ", True),
     ("Order", "ERP / OMS", False),
     ("Fulfilment", "ERP / logistics", False),
     ("Billing", "ERP / billing", True),
     ("Receivables", "AR", False),
-    ("Collections & cash", "Cash application", False),
+    ("Cash", "Collections", False),
 ]
-bw, gap = 1.84, 0.12
+pw, pg = 1.62, 0.384  # pill width, gap (arrow between pills)
 for i, (name, system, used) in enumerate(stages):
-    x = X0 + i * (bw + gap)
-    b = box(s3, x, 1.95, bw, 0.95, WHITE, line=ORANGE if used else GRAY, width=2 if used else 1)
-    write(
-        b,
-        [
-            {"runs": [(name, 16, True, BLACK)], "space_after": 0},
-            {"runs": [(system, 12, False, MUTED)]},
-        ],
-        anchor=MSO_ANCHOR.MIDDLE,
-        align=PP_ALIGN.CENTER,
-    )
-    cx = x + bw / 2
-    line(s3, cx, 2.9, cx, 3.3, ORANGE if used else GRAY, 3 if used else 1.5, dash=not used)
-bar = box(s3, X0, 3.3, W, 0.85, BLACK, margin=0.3)
+    x = X0 + i * (pw + pg)
+    pill = rounded(s3, x, 2.0, pw, 0.62, ORANGE if used else CREAM)
+    pill.adjustments[0] = 0.5
+    pill.text_frame.margin_left = pill.text_frame.margin_right = Inches(0.04)
+    write(pill, [[(name, 16, True, BLACK)]], anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER)
+    textbox(s3, x, 2.66, pw, 0.3, [[(system, 12, False, MUTED)]], align=PP_ALIGN.CENTER)
+    if i < len(stages) - 1:
+        arrow = line(s3, x + pw + 0.06, 2.31, x + pw + pg - 0.06, 2.31, MUTED, 1.25)
+        arrow.line._get_or_add_ln().append(
+            arrow.line._get_or_add_ln().makeelement(
+                qn("a:tailEnd"), {"type": "triangle", "w": "sm", "len": "sm"}
+            )
+        )
+    cx = x + pw / 2
+    line(s3, cx, 2.98, cx, 3.42, ORANGE if used else GRAY, 3 if used else 1.25, dash=not used)
+bar = rounded(s3, X0, 3.42, W, 0.78, BLACK)
+bar.text_frame.margin_left = Inches(0.3)
 write(
     bar,
     [
-        {
-            "runs": [
-                ("AI Revenue Leakage Hunter  ", 18, True, ORANGE),
-                ("a contract-to-cash control layer across existing systems", 18, False, WHITE),
-            ],
-            "space_after": 2,
-        },
-        {
-            "runs": [
-                (
-                    "Reads the entitlement, reprices the billing, evidences the gap. Finance decides.",
-                    16,
-                    False,
-                    GRAY,
-                )
-            ]
-        },
+        [
+            ("AI Revenue Leakage Hunter   ", 20, True, ORANGE),
+            (
+                "checks every invoice price against the contract",
+                16,
+                False,
+                WHITE,
+            ),
+        ]
     ],
     anchor=MSO_ANCHOR.MIDDLE,
     align=PP_ALIGN.LEFT,
 )
-# legend: the built / roadmap distinction must be unmistakable
-line(s3, X0, 4.42, X0 + 0.45, 4.42, ORANGE, 3)
+line(s3, X0, 4.47, X0 + 0.4, 4.47, ORANGE, 3)
+textbox(s3, X0 + 0.5, 4.33, 3.2, 0.3, [[("used by the prototype today", 12, False, BLACK)]])
+line(s3, X0 + 3.4, 4.47, X0 + 3.8, 4.47, GRAY, 1.25, dash=True)
+textbox(s3, X0 + 3.9, 4.33, 2.0, 0.3, [[("roadmap", 12, False, MUTED)]])
 textbox(
     s3,
-    X0 + 0.55,
-    4.28,
-    4.2,
+    X0 + 6.0,
+    4.33,
+    W - 6.0,
     0.3,
-    [[("Used in the PoC today (files, synthetic data)", 12, True, BLACK)]],
-)
-line(s3, X0 + 4.7, 4.42, X0 + 5.15, 4.42, GRAY, 1.5, dash=True)
-textbox(s3, X0 + 5.25, 4.28, 2.4, 0.3, [[("Roadmap: not built", 12, True, MUTED)]])
-textbox(
-    s3,
-    X0 + 7.7,
-    4.28,
-    W - 7.7,
-    0.3,
-    [[("No live system integrations yet: the PoC reads files.", 12, False, MUTED)]],
+    [[("No live integrations yet: the prototype reads files.", 12, False, MUTED)]],
     align=PP_ALIGN.RIGHT,
 )
 cols = [
     (
-        "TODAY",
-        "built, synthetic data",
-        CREAM,
-        None,
+        "TODAY · BUILT",
         [
             "Price vs contract",
-            "Missed and partial escalations",
+            "Escalations, full and partial",
             "Amendments not applied",
-            "Unsupported credit notes",
+            "Credit notes without approval",
             "Uncertain cases held for review",
         ],
     ),
     (
-        "NEXT",
-        "pilot roadmap",
-        WHITE,
-        GRAY,
+        "NEXT · PILOT",
         [
             "Surcharges and fees",
             "Minimum commitments",
-            "Volume tiers and rebates",
+            "Rebates and volume tiers",
             "Unbilled orders and usage",
-            "ERP and CLM connectors; OCR",
+            "ERP and CLM connectors",
         ],
     ),
     (
-        "LATER",
-        "vision",
-        WHITE,
-        GRAY,
+        "LATER · VISION",
         [
             "Supplier overbilling in AP",
             "Monitoring across entities",
-            "Prioritisation across customers",
+            "Prioritising across customers",
         ],
     ),
 ]
-cw, cg = 3.72, 0.24
-for i, (head, sub, bg, edge, lines_) in enumerate(cols):
-    c = box(
-        s3,
-        X0 + i * (cw + cg),
-        4.72,
-        cw,
-        1.9,
-        bg,
-        line=edge,
-        width=1,
-        dash=edge is not None,
-        margin=0.2,
+for i, (head, items_) in enumerate(cols):
+    x = X0 + i * 3.96
+    dot_head(s3, x, 4.85, i + 1, head, 3.7)
+    textbox(s3, x + 0.55, 5.33, 3.3, 1.7, plain(items_, gap=3))
+
+# ------------------------------------------------------------------ S5 Two advantages
+s5 = light_slide("Two advantages: the approach, and the route to clients", size=32)
+dot_head(s5, X0, 1.45, 1, "THE APPROACH · BUILT", 5.4)
+callout = box(s5, X0, 2.05, 0.08, 1.75, ORANGE)
+textbox(
+    s5,
+    X0 + 0.3,
+    2.05,
+    5.1,
+    1.75,
+    [
+        {"runs": [("AI interprets.", 28, True, BLACK)], "space_after": 0},
+        {"runs": [("Rules calculate.", 28, True, BLACK)], "space_after": 0},
+        {"runs": [("Finance decides.", 28, True, BLACK)], "space_after": 0},
+    ],
+    anchor=MSO_ANCHOR.MIDDLE,
+)
+textbox(
+    s5,
+    X0,
+    4.0,
+    5.4,
+    1.0,
+    plain(
+        [
+            "Every number carries its clause and invoice lines.",
+            "Uncertain cases go to a person, never to a number.",
+        ]
+    ),
+)
+dot_head(s5, X0 + 5.94, 1.45, 2, "THE ROUTE TO CLIENTS · PROPOSED", 5.7)
+pillars = [
+    (
+        "In the operation",
+        "Already inside Finance and O2C operations: a practical route to add Hunter alongside them.",
+    ),
+    (
+        "In the context",
+        "Each pilot refines reusable rules and clause patterns, within client permissions and governance.",
+    ),
+    ("In the outcomes", "Measured from potential, to Finance-validated, to collected."),
+]
+for i, (head, text) in enumerate(pillars):
+    y = 2.0 + i * 1.08
+    if i:
+        rule(s5, X0 + 5.94, y - 0.1, X0 + W, GRAY, 1)
+    textbox(
+        s5,
+        X0 + 5.94,
+        y,
+        5.7,
+        0.95,
+        [{"runs": [(head, 16, True, BLACK), ("\n" + text, 16, False, BLACK)]}],
     )
-    write(
-        c,
-        [{"runs": [(head + "  ", 16, True, BLACK), (sub, 16, False, MUTED)], "space_after": 6}]
-        + items(lines_, gap=2),
-        **TL,
+# delivery model as a simple stepped line, not chevrons
+textbox(s5, X0, 5.2, 5.0, 0.3, [[("HOW IT BECOMES A BUSINESS · PROPOSED", 12, True, MUTED)]])
+rule(s5, X0 + 0.2, 5.82, X0 + W - 0.2)
+steps = [
+    ("Diagnostic", "fixed fee"),
+    ("Managed service", "recurring fee"),
+    ("Accelerator", "in O2C programmes"),
+]
+for i, (head, sub) in enumerate(steps):
+    cx = X0 + 0.2 + i * (W - 0.4) / 2
+    d = s5.shapes.add_shape(
+        MSO_SHAPE.OVAL, Inches(cx - 0.13), Inches(5.69), Inches(0.26), Inches(0.26)
+    )
+    fill(d, ORANGE)
+    al = PP_ALIGN.LEFT if i == 0 else (PP_ALIGN.RIGHT if i == 2 else PP_ALIGN.CENTER)
+    lx = cx - 0.2 if i == 0 else (cx - 3.4 if i == 2 else cx - 1.7)
+    textbox(
+        s5, lx, 6.0, 3.6, 0.6, [[(head, 16, True, BLACK), ("  " + sub, 16, False, MUTED)]], align=al
     )
 textbox(
-    s3,
+    s5,
     X0,
-    6.68,
+    6.5,
     W,
     0.3,
     [
         [
             (
-                "Works alongside ERP, CLM, CPQ, billing and AR platforms; it does not replace them. "
-                "Next and Later are proposed, not built.",
+                "Optional outcome-linked fee only on Finance-validated, collected recovery, subject to commercial "
+                "and legal approval.",
                 12,
                 False,
                 MUTED,
@@ -360,192 +421,84 @@ textbox(
     ],
 )
 
-# ------------------------------------------------------------------ S5 Two advantages
-s5 = light_slide("Two advantages: the approach, and the route to clients", size=32)
-left = box(s5, X0, 1.6, 5.7, 3.55, CREAM, margin=0.3)
-write(
-    left,
-    [
-        {
-            "runs": [
-                ("HUNTER'S APPROACH  ", 16, True, BLACK),
-                ("built in the prototype", 16, False, MUTED),
-            ],
-            "space_after": 12,
-        },
-        {
-            "runs": [("AI interprets. Rules calculate. Finance decides.", 20, True, BLACK)],
-            "space_after": 12,
-        },
-        {
-            "runs": [
-                ("Evidence on every finding", 16, True, BLACK),
-                ("\nthe clause, the invoice lines and the calculation", 16, False, BLACK),
-            ],
-            "space_after": 10,
-        },
-        {
-            "runs": [
-                ("Never guesses", 16, True, BLACK),
-                ("\nuncertain cases go to a person, not to a number", 16, False, BLACK),
-            ]
-        },
-    ],
-    anchor=MSO_ANCHOR.MIDDLE,
-    align=PP_ALIGN.LEFT,
-)
-right = box(s5, X0 + 5.94, 1.6, 5.7, 3.55, WHITE, line=ORANGE, width=1.5, margin=0.3)
-write(
-    right,
-    [
-        {
-            "runs": [
-                ("GENPACT'S ROUTE TO CLIENTS  ", 16, True, BLACK),
-                ("proposed", 16, False, MUTED),
-            ],
-            "space_after": 12,
-        },
-        {
-            "runs": [
-                ("In the operation", 16, True, BLACK),
-                (
-                    "\nGenpact already works inside Finance and O2C operations: a route to add Hunter alongside existing processes.",
-                    16,
-                    False,
-                    BLACK,
-                ),
-            ],
-            "space_after": 10,
-        },
-        {
-            "runs": [
-                ("In the context", 16, True, BLACK),
-                (
-                    "\nEach pilot refines reusable rules and clause patterns, within client permissions and governance.",
-                    16,
-                    False,
-                    BLACK,
-                ),
-            ],
-            "space_after": 10,
-        },
-        {
-            "runs": [
-                ("In the outcomes", 16, True, BLACK),
-                (
-                    "\nMeasured from potential, to Finance-validated, to collected.",
-                    16,
-                    False,
-                    BLACK,
-                ),
-            ]
-        },
-    ],
-    **TL,
-)
-steps = [
-    ("Diagnostic", "fixed fee"),
-    ("Managed service", "recurring fee"),
-    ("Accelerator", "in Finance and O2C programmes"),
-]
-for i, (head, sub) in enumerate(steps):
-    shp = MSO_SHAPE.PENTAGON if i == 0 else MSO_SHAPE.CHEVRON
-    ch = box(s5, X0 + i * 3.88, 5.35, 3.88, 0.75, ORANGE, shape=shp, margin=0.35)
-    write(
-        ch,
-        [[(head, 16, True, BLACK), ("\n" + sub, 12, False, BLACK)]],
-        anchor=MSO_ANCHOR.MIDDLE,
-        align=PP_ALIGN.CENTER,
-    )
-textbox(
-    s5,
-    X0,
-    6.25,
-    W,
-    0.45,
-    [
-        [
-            (
-                "Proposed commercial model, to be validated in a pilot. Optional outcome-linked fee only on "
-                "Finance-validated, collected recovery, subject to commercial and legal approval.",
-                12,
-                False,
-                MUTED,
-            )
-        ]
-    ],
-)
-
-# ------------------------------------------------------------------ S6 90-day pilot with exit criteria
+# ------------------------------------------------------------------ S6 90-day pilot as a timeline
 s6 = light_slide("90 days to a go/no-go: a controlled pilot", size=36)
-pilot = [
+TL_X0, TL_W = X0, 8.1
+rule(s6, TL_X0 + 0.2, 1.95, TL_X0 + TL_W)
+stagesp = [
     (
-        "Days 1–30 · Validate",
+        "Day 30 · Validate",
         [
-            "Authorised data access granted",
-            "Agreed sample loaded (proposal: 50–100 contracts)",
-            "Blind test run against thresholds agreed in advance",
-            "Baseline of today's review effort recorded",
+            "Authorised data in",
+            "Thresholds agreed with Finance",
+            "Blind test run",
+            "Baseline recorded",
         ],
     ),
     (
-        "Days 31–60 · Pilot",
+        "Day 60 · Pilot",
         [
-            "Every finding has a Finance decision and a reason",
-            "Contracts without findings sampled, to estimate misses",
+            "Finance decides every finding",
+            "Contracts without findings sampled",
             "Precision measured",
         ],
     ),
     (
-        "Days 61–90 · Evaluate",
-        [
-            "Finance-validated value",
-            "Precision and review effort against the baseline",
-            "Progress to billing correction",
-            "Go/no-go against the day-30 thresholds",
-        ],
+        "Day 90 · Evaluate",
+        ["Validated value", "Precision and effort against the baseline", "Go / no-go"],
     ),
 ]
-for i, (head, crit) in enumerate(pilot):
-    x = X0 + i * (cw + cg)
-    hd = box(s6, x, 1.6, cw, 0.6, ORANGE, margin=0.2)
-    write(hd, [[(head, 18, True, BLACK)]], anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.LEFT)
-    body = box(s6, x, 2.2, cw, 2.95, CREAM, margin=0.2)
-    write(
-        body,
-        [{"runs": [("EXIT CRITERIA", 12, True, MUTED)], "space_after": 6}] + items(crit, gap=8),
-        **TL,
+colw = TL_W / 3
+for i, (head, crit) in enumerate(stagesp):
+    x = TL_X0 + i * colw
+    d = s6.shapes.add_shape(
+        MSO_SHAPE.OVAL, Inches(x + 0.02), Inches(1.75), Inches(0.4), Inches(0.4)
     )
+    fill(d, BLACK if i == 2 else ORANGE)
+    d.text_frame.margin_left = d.text_frame.margin_right = Inches(0)
+    write(
+        d,
+        [[(str(i + 1), 16, True, WHITE if i == 2 else BLACK)]],
+        anchor=MSO_ANCHOR.MIDDLE,
+        align=PP_ALIGN.CENTER,
+    )
+    textbox(s6, x, 2.35, colw - 0.25, 0.4, [[(head, 18, True, BLACK)]])
+    paras = plain(crit, gap=8)
+    if i == 2:
+        paras[-1] = {"runs": [("Go / no-go", 16, True, BLACK)], "space_after": 8}
+    textbox(
+        s6,
+        x,
+        2.85,
+        colw - 0.3,
+        2.6,
+        [{"runs": [("Exit criteria", 12, True, MUTED)], "space_after": 6}] + paras,
+    )
+# development-set stat callout, slide 2 style
+sx = TL_X0 + TL_W + 0.45
+sw = X0 + W - sx
+card = rounded(s6, sx, 1.6, sw, 3.85, CREAM)
+textbox(s6, sx + 0.3, 1.8, sw - 0.6, 0.35, [[("Development set", 16, True, MUTED)]])
+for y, big, lab in (
+    (2.25, "311", "of 311 leakage lines found with AI extraction"),
+    (3.45, "222", "found by rules alone"),
+):
+    textbox(s6, sx + 0.3, y, sw - 0.6, 0.65, [[(big, 44, True, BLACK)]])
+    textbox(s6, sx + 0.3, y + 0.68, sw - 0.6, 0.5, [[(lab, 16, False, BLACK)]])
 textbox(
-    s6,
-    X0,
-    5.35,
-    W,
-    0.7,
-    [
-        [
-            ("Development set: ", 16, True, BLACK),
-            (
-                "AI found 311 of 311 seeded leakage lines, rules 222; false overbilling $0 against $139,908. "
-                "Not a blind test, so the blind test comes first.",
-                16,
-                False,
-                BLACK,
-            ),
-        ]
-    ],
+    s6, sx + 0.3, 4.85, sw - 0.6, 0.5, [[("Not a blind test: that comes first.", 12, False, MUTED)]]
 )
 textbox(
     s6,
     X0,
-    6.2,
+    5.85,
     W,
     0.35,
     [
         [
             (
-                "No performance targets are set before a baseline exists. Pilot capabilities are proposed, not "
-                "production-ready.",
+                "Thresholds are agreed with Finance before results exist; no targets are set before a baseline. "
+                "Pilot capabilities are proposed, not production-ready.",
                 12,
                 False,
                 MUTED,
