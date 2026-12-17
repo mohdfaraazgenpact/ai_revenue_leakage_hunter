@@ -29,19 +29,19 @@ Word-for-word script for the **live 7-minute pitch** (deck + quick demo). It rep
 >
 > *[Pause]*
 >
-> I'm [name], and this is AI Revenue Leakage Hunter. In order-to-cash, pricing lives in contracts: base prices, escalations, and amendments signed months later. Billing runs from a price master. When the two drift apart, nothing raises an alert, and no customer tells you they've been underbilled.
+> I'm [name], and this is AI Revenue Leakage Hunter. In order-to-cash, prices live in contracts: base prices, annual increases, and amendments signed months later. Billing runs from a price master, the billing system's stored price list. When the two don't match, the difference can stay hidden, and a customer has little reason to tell you they've been charged less than the contract allows.
 
 ## Slide 2 · Opportunity, gap, solution (0:50)
-> How much could be hiding here? MGI Research puts revenue leakage at three to five percent, across the whole monetisation process. We address a narrower problem, contract price against invoice, so we plan on one percent. For one billion dollars of billings in scope, that's ten million dollars of potential leakage to investigate and validate. Not ten million recovered.
+> How much could be hiding here? MGI Research puts revenue leakage at three to five percent, across the whole monetisation process. Our focus is narrower: whether the prices agreed in contracts actually reach the invoices, so we plan on one percent. To illustrate the scale: one percent of one billion dollars of relevant billings is ten million dollars potentially worth investigating. That's an opportunity to validate, not ten million recovered.
 >
-> The solution has three parts, and the order matters. AI extracts the terms from the contract and explains each finding. Deterministic rules reprice every invoice line and calculate the money. Finance validates and decides. The AI never does the money.
+> AI extracts the terms from the contract and explains each finding. Deterministic rules reprice every invoice line and calculate the money, so every number is traceable and repeatable. Finance validates and decides. The AI never does the money.
 
 *Don't click the Demo button on this slide. Go on to slide 3.*
 
 ## Slide 3 · Where Hunter fits (0:40)
-> Before the demo, here's where Hunter fits. Enterprises already run order-to-cash on ERP, contract, billing and receivables platforms. Hunter replaces none of them. It's a control layer across them, checking that what was billed matches what the contract allows. It's for companies with negotiated B2B contracts, escalations and amendments.
+> Before the demo, here's where Hunter fits. Enterprises already run order-to-cash on ERP, contract, billing and receivables systems. Hunter replaces none of them. It works alongside them, checking whether the prices charged on invoices match the prices agreed in contracts. It's for companies with negotiated B2B contracts, annual increases and amendments.
 >
-> The solid lines are what the prototype uses today: contracts and invoices, from files. The dashed lines are the roadmap: surcharges, minimum commitments, rebates and unbilled orders, and later, supplier overbilling in accounts payable. Start with one control, then grow the layer.
+> The solid lines are what the prototype uses today: contracts and invoices, from files. The dashed lines are the roadmap: surcharges, minimum commitments, rebates and unbilled orders, and later, supplier overbilling in accounts payable.
 
 **Alt+Tab to the demo page** (already open full screen, on screen 1). Each **→** adds the next highlight.
 
@@ -51,10 +51,10 @@ Word-for-word script for the **live 7-minute pitch** (deck + quick demo). It rep
 > One case from our synthetic dataset: Meridian Freightways, contract C-2003, awaiting Finance review.
 
 **→ Screen 2 · Contract evidence** (→ ×4, about 25 s)
-> The price was eleven twenty-five. On page four, an amendment raises it to twelve dollars from 29 September 2024. Billing never picked it up.
+> The price was eleven twenty-five. On page four, an amendment raises it to twelve dollars from 29 September 2024. But billing kept using the old price, even after the amendment took effect.
 
 **→ Screen 3 · Price chart** (→ ×2, about 25 s)
-> In June 2025 the two-and-a-half percent escalation was applied to the wrong base: eleven fifty-three billed instead of twelve thirty.
+> In June 2025, the two-and-a-half percent annual increase was applied to the wrong starting price. The invoice showed eleven fifty-three; the contract price was twelve thirty.
 >
 > Across fifteen invoice lines, that's about eighty-two thousand dollars of potential underbilling.
 
@@ -72,28 +72,28 @@ Word-for-word script for the **live 7-minute pitch** (deck + quick demo). It rep
 **Alt+Tab back to the deck, slide 5.**
 
 ## Slide 5 · Detection is not recovery (0:25)
-> Detected is not validated, validated is not billed, and billed is not collected. Today the prototype covers detection and the Finance review, with an audit trail. Billing correction and cash tracking are what the pilot adds.
+> Finding a discrepancy is only the first step. Finance has to validate it, billing has to be corrected, and the customer has to pay before it's a recovery. Today the prototype covers detection and the Finance review, with an audit trail. The pilot tests the next steps: billing correction and cash tracking.
 
 ## Slide 6 · Two advantages (0:45)
-> There are two advantages here, and they're different. The first is the approach: AI interprets, rules calculate, Finance decides, and every number carries its evidence. That's what makes the findings trustworthy.
+> There are two advantages here, and they're different. The first is the approach: AI interprets, rules calculate, Finance decides, and every number carries its evidence.
 >
-> The second is Genpact. We're in the operation: Genpact runs Finance and O2C operations, so Hunter goes where the contracts and billing already are. Every pilot on real, authorised data improves the rules for the next client. And we measure it, from potential, to validated, to collected.
+> The second is Genpact. Genpact already works inside Finance and order-to-cash operations, so we have a practical route to add Hunter alongside existing processes, without asking clients to replace their systems. Each pilot refines reusable rules and clause patterns, within client permissions and governance. And we measure the result, from potential, to validated, to collected.
 >
 > Commercially, it starts as a fixed-scope diagnostic, becomes a managed service, and grows into an accelerator in Finance and O2C programmes.
 
 ## Slide 7 · 90-day pilot (0:35)
-> Here's how we'd prove it in ninety days. First thirty days: authorised data, a Finance partner, and a blind test against thresholds agreed in advance, plus a baseline of today's review effort. Days thirty to sixty: run it, and Finance decides every finding. Days sixty to ninety: measure validated value, precision and review effort against the baseline, then go or no-go.
+> In the first thirty days, we secure authorised data, agree success thresholds with Finance, record today's review effort as a baseline, and run a blind test on contracts the system hasn't seen. Days thirty to sixty, we run Hunter and Finance reviews every finding. Days sixty to ninety, we measure validated value, precision and review effort against the agreed thresholds, then decide go or no-go.
 >
-> On our development set, rules alone missed almost thirty percent of the leakage lines; the AI found them all. That's not a blind test, which is why the blind test comes first.
+> On our development set, rules alone found 222 of 311 leakage lines; with AI extraction, the prototype found all 311. That's encouraging, not independent validation, which is why the blind test comes first.
 
 ## Slide 8 · Risks, ask, close (0:45)
-> The risks are controlled by design: quotes are checked, uncertain cases go to a person, the money is deterministic, and Finance decides.
+> The risks are controlled by design. Every extracted contract term is checked against its source text, uncertain cases go to human review, calculations use fixed rules, and Finance makes the final decision.
 >
 > What we need: a Finance partner, time with the platform owners, and sponsorship for a controlled pilot on authorised data.
 >
 > *[Pause. Look at the jury.]*
 >
-> The breakthrough isn't another dashboard that reports what happened. It's connecting what the business was entitled to earn with what it billed, and giving Finance the evidence to act on the difference.
+> The breakthrough isn't another dashboard that reports what happened. It's connecting what the business was entitled to earn with what it actually billed, and giving Finance the evidence to act on the difference.
 >
 > Thank you.
 

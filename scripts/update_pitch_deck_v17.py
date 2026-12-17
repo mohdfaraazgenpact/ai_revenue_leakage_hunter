@@ -409,7 +409,7 @@ write(
             "runs": [
                 ("In the operation", 16, True, BLACK),
                 (
-                    "\nGenpact runs Finance and O2C operations, so Hunter goes where the contracts and billing already are.",
+                    "\nGenpact already works inside Finance and O2C operations: a route to add Hunter alongside existing processes.",
                     16,
                     False,
                     BLACK,
@@ -421,7 +421,7 @@ write(
             "runs": [
                 ("In the context", 16, True, BLACK),
                 (
-                    "\nEach pilot on real, authorised data adds clause patterns and rules for the next client.",
+                    "\nEach pilot refines reusable rules and clause patterns, within client permissions and governance.",
                     16,
                     False,
                     BLACK,
@@ -726,28 +726,28 @@ NOTES = {
     0: """[about 0:30]
 The contract says one thing. The invoice says another. The cash never tells you why.
 [PAUSE]
-I'm [name], and this is AI Revenue Leakage Hunter. In order-to-cash, pricing lives in contracts: base prices, escalations, and amendments signed months later. Billing runs from a price master. When the two drift apart, nothing raises an alert, and no customer tells you they've been underbilled.""",
+I'm [name], and this is AI Revenue Leakage Hunter. In order-to-cash, prices live in contracts: base prices, annual increases, and amendments signed months later. Billing runs from a price master, the billing system's stored price list. When the two don't match, the difference can stay hidden, and a customer has little reason to tell you they've been charged less than the contract allows.""",
     1: """[about 0:50]
-How much could be hiding here? MGI Research puts revenue leakage at three to five percent, across the whole monetisation process. We address a narrower problem, contract price against invoice, so we plan on one percent. For one billion dollars of billings in scope, that's ten million dollars of potential leakage to investigate and validate. Not ten million recovered.
-The solution has three parts, and the order matters. AI extracts the terms from the contract and explains each finding. Deterministic rules reprice every invoice line and calculate the money. Finance validates and decides. The AI never does the money.""",
+How much could be hiding here? MGI Research puts revenue leakage at three to five percent, across the whole monetisation process. Our focus is narrower: whether the prices agreed in contracts actually reach the invoices, so we plan on one percent. To illustrate the scale: one percent of one billion dollars of relevant billings is ten million dollars potentially worth investigating. That's an opportunity to validate, not ten million recovered.
+AI extracts the terms from the contract and explains each finding. Deterministic rules reprice every invoice line and calculate the money, so every number is traceable and repeatable. Finance validates and decides. The AI never does the money.""",
     "s3": """[about 0:40]
-Before the demo, here's where Hunter fits. Enterprises already run order-to-cash on ERP, contract, billing and receivables platforms. Hunter replaces none of them. It's a control layer across them, checking that what was billed matches what the contract allows. It's for companies with negotiated B2B contracts, escalations and amendments.
-The solid lines are what the prototype uses today: contracts and invoices, from files. The dashed lines are the roadmap: surcharges, minimum commitments, rebates and unbilled orders, and later, supplier overbilling in accounts payable. Start with one control, then grow the layer.
+Before the demo, here's where Hunter fits. Enterprises already run order-to-cash on ERP, contract, billing and receivables systems. Hunter replaces none of them. It works alongside them, checking whether the prices charged on invoices match the prices agreed in contracts. It's for companies with negotiated B2B contracts, annual increases and amendments.
+The solid lines are what the prototype uses today: contracts and invoices, from files. The dashed lines are the roadmap: surcharges, minimum commitments, rebates and unbilled orders, and later, supplier overbilling in accounts payable.
 [ALT+TAB to the demo page, screen 1]""",
     3: """[about 0:25, after ALT+TAB back from the demo]
-Detected is not validated, validated is not billed, and billed is not collected. Today the prototype covers detection and the Finance review, with an audit trail. Billing correction and cash tracking are what the pilot adds.""",
+Finding a discrepancy is only the first step. Finance has to validate it, billing has to be corrected, and the customer has to pay before it's a recovery. Today the prototype covers detection and the Finance review, with an audit trail. The pilot tests the next steps: billing correction and cash tracking.""",
     "s5": """[about 0:45]
-There are two advantages here, and they're different. The first is the approach: AI interprets, rules calculate, Finance decides, and every number carries its evidence. That's what makes the findings trustworthy.
-The second is Genpact. We're in the operation: Genpact runs Finance and O2C operations, so Hunter goes where the contracts and billing already are. Every pilot on real, authorised data improves the rules for the next client. And we measure it, from potential, to validated, to collected.
+There are two advantages here, and they're different. The first is the approach: AI interprets, rules calculate, Finance decides, and every number carries its evidence.
+The second is Genpact. Genpact already works inside Finance and order-to-cash operations, so we have a practical route to add Hunter alongside existing processes, without asking clients to replace their systems. Each pilot refines reusable rules and clause patterns, within client permissions and governance. And we measure the result, from potential, to validated, to collected.
 Commercially, it starts as a fixed-scope diagnostic, becomes a managed service, and grows into an accelerator in Finance and O2C programmes.""",
     "s6": """[about 0:35]
-Here's how we'd prove it in ninety days. First thirty days: authorised data, a Finance partner, and a blind test against thresholds agreed in advance, plus a baseline of today's review effort. Days thirty to sixty: run it, and Finance decides every finding. Days sixty to ninety: measure validated value, precision and review effort against the baseline, then go or no-go.
-On our development set, rules alone missed almost thirty percent of the leakage lines; the AI found them all. That's not a blind test, which is why the blind test comes first.""",
+In the first thirty days, we secure authorised data, agree success thresholds with Finance, record today's review effort as a baseline, and run a blind test on contracts the system hasn't seen. Days thirty to sixty, we run Hunter and Finance reviews every finding. Days sixty to ninety, we measure validated value, precision and review effort against the agreed thresholds, then decide go or no-go.
+On our development set, rules alone found 222 of 311 leakage lines; with AI extraction, the prototype found all 311. That's encouraging, not independent validation, which is why the blind test comes first.""",
     "s7": """[about 0:45]
-The risks are controlled by design: quotes are checked, uncertain cases go to a person, the money is deterministic, and Finance decides.
+The risks are controlled by design. Every extracted contract term is checked against its source text, uncertain cases go to human review, calculations use fixed rules, and Finance makes the final decision.
 What we need: a Finance partner, time with the platform owners, and sponsorship for a controlled pilot on authorised data.
 [PAUSE]
-The breakthrough isn't another dashboard that reports what happened. It's connecting what the business was entitled to earn with what it billed, and giving Finance the evidence to act on the difference.
+The breakthrough isn't another dashboard that reports what happened. It's connecting what the business was entitled to earn with what it actually billed, and giving Finance the evidence to act on the difference.
 Thank you.
 [STOP. No appendix narration.]""",
     "a5": "Appendix A5, for questions only. Full risk and control table; status says what is built and what the pilot adds.",

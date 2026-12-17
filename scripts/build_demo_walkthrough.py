@@ -45,7 +45,7 @@ STEPS = [
             ("terms", "Read by AI, with the clause cited"),
         ],
         "say": [
-            "The price was eleven twenty-five. On page four, an amendment raises it to twelve dollars from 29 September 2024. Billing never picked it up.",
+            "The price was eleven twenty-five. On page four, an amendment raises it to twelve dollars from 29 September 2024. But billing kept using the old price, even after the amendment took effect.",
         ],
     },
     {
@@ -57,7 +57,7 @@ STEPS = [
             ("narrative", "15 invoice lines · USD 82,107.94 potential underbilling"),
         ],
         "say": [
-            "In June 2025 the two-and-a-half percent escalation was applied to the wrong base: eleven fifty-three billed instead of twelve thirty.",
+            "In June 2025, the two-and-a-half percent annual increase was applied to the wrong starting price. The invoice showed eleven fifty-three; the contract price was twelve thirty.",
             "Across fifteen invoice lines, that's about eighty-two thousand dollars of potential underbilling.",
             "(pause)",
         ],

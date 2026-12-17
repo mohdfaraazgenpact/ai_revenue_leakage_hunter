@@ -35,7 +35,7 @@ It's a hypothesis built from how O2C works: entitlements sit in contracts, billi
 The chain: clause, then calculation, then invoice line, then Finance decision, held together by evidence checks and an audit trail. AI interprets, rules calculate, Finance decides. No single part is new; the combination, and the refusal to guess, is.
 
 **Why couldn't SAP, Oracle or a CLM vendor build this?**
-Technically, they could. That's why Hunter is positioned as a layer that complements those platforms, not a replacement. The advantage is Genpact's, not the LLM's: we run Finance and O2C operations, and every pilot adds validated clause patterns and rules that carry to the next client.
+Technically, they could. That's why Hunter is positioned as a layer that complements those platforms, not a replacement. The advantage is Genpact's, not the LLM's: Genpact already works inside Finance and O2C operations, and each pilot refines reusable rules and clause patterns, within client permissions and governance.
 
 **How is this different from Contract Co-Pilot or Pricing Dispute Management in the AI Solutions Store?**
 We haven't mapped the overlap with their owners yet, and we won't claim they can't do this. From the listings, Hunter's focus is narrow: contract price entitlement against invoiced price, with a deterministic calculation and Finance-ready evidence, including underbilling that no customer will ever dispute. The next step is to map the overlap with both owners, and the ask for time with platform owners covers that.
