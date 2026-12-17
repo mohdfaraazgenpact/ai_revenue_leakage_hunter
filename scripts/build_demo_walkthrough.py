@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "outputs" / "demo_walkthrough"
 OUT = ROOT / "outputs" / "HTML" / "demo_walkthrough.html"
 
-# Follows docs/pitch_script.md section 4. Highlights appear in the order listed, one per key press.
+# Follows docs/pitch_script.md (plan v17, demo section). Highlights appear in the order listed, one per key press.
 STEPS = [
     {
         "img": "01_priority_case",
@@ -31,8 +31,7 @@ STEPS = [
             ("amount", "Potential underbilling"),
         ],
         "say": [
-            "Here's one case from our synthetic dataset: Meridian Freightways. The dates you'll see, "
-            "2024 and 2025, are a deliberate synthetic history, built to test amendments and escalations.",
+            "One case from our synthetic dataset: Meridian Freightways, contract C-2003, awaiting Finance review.",
         ],
     },
     {
@@ -46,8 +45,7 @@ STEPS = [
             ("terms", "Read by AI, with the clause cited"),
         ],
         "say": [
-            "The original unit price was eleven twenty-five. On page four, an amendment raises it to twelve "
-            "dollars from September 2024. The amendment is in the contract. The invoice records never picked it up.",
+            "The price was eleven twenty-five. On page four, an amendment raises it to twelve dollars from 29 September 2024. Billing never picked it up.",
         ],
     },
     {
@@ -59,8 +57,7 @@ STEPS = [
             ("narrative", "15 invoice lines · USD 82,107.94 potential underbilling"),
         ],
         "say": [
-            "Then in June 2025, the two-and-a-half percent escalation was applied, but to the wrong base price: "
-            "eleven fifty-three instead of twelve thirty.",
+            "In June 2025 the two-and-a-half percent escalation was applied to the wrong base: eleven fifty-three billed instead of twelve thirty.",
             "Across fifteen invoice lines, that's about eighty-two thousand dollars of potential underbilling.",
             "(pause)",
         ],
@@ -76,8 +73,7 @@ STEPS = [
             ("action", "Recommended action and draft rebilling note"),
         ],
         "say": [
-            "Every number is traceable to the clause and the invoice line, and Finance gets a recommended action "
-            "and a draft rebilling note.",
+            "Every number traces to a clause and an invoice line. Finance gets a recommended action and a draft rebilling note.",
         ],
     },
     {
@@ -89,9 +85,7 @@ STEPS = [
             ("caption", "Held lines are never counted as matches or leakage"),
         ],
         "say": [
-            "What the system refuses to do matters just as much. An invoice in euros against a dollar contract, "
-            "with no approved exchange-rate policy? No number. It goes to a person. Duplicates, invalid dates and "
-            "ambiguous clauses go to review too. The system never guesses.",
+            "Just as important is what it refuses to do. A euro invoice against a dollar contract, with no approved FX policy: no number. It goes to a person.",
         ],
     },
     {
@@ -103,8 +97,7 @@ STEPS = [
             ("controls", "Decision left to Finance · nothing recorded"),
         ],
         "say": [
-            "And it doesn't replace Finance judgement. Each finding is presented for human validation, and the "
-            "decision is captured in an audit trail.",
+            "And it never decides. Finance validates, investigates or closes, and every decision goes into the audit trail. The system recommends; Finance decides.",
         ],
     },
 ]
@@ -228,7 +221,7 @@ def main() -> None:
 <style>{CSS}</style></head>
 <body>
 <header><span class="step"></span><div class="titles"><h1></h1><div class="crumbs"></div></div>
-<div class="tag"><b>SYNTHETIC · POTENTIAL · UNVALIDATED</b><br>Screens captured from the prototype, offline demo mode</div></header>
+<div class="tag"><b>SYNTHETIC · POTENTIAL · UNVALIDATED</b><br>Screens captured from the prototype, offline demo mode · reads files, no live integrations</div></header>
 <main><div class="frame"></div></main>
 <div id="script"></div>
 <footer>{dots}<span class="hint">→ next · ← back · N script · F full screen</span></footer>
