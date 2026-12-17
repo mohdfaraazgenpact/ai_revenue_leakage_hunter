@@ -18,31 +18,25 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "outputs" / "demo_walkthrough"
 OUT = ROOT / "outputs" / "HTML" / "demo_walkthrough.html"
 
-# Follows docs/pitch_script.md (plan v17, demo section). Highlights appear in the order listed, one per key press.
+# Follows docs/pitch_script.md (plan v17, demo section). One highlight per spoken point; "path" is the click
+# path to the same page in the live app, shown in the IN THE LIVE APP bar. Highlights appear in the order listed, one per key press.
 STEPS = [
     {
         "img": "01_priority_case",
         "path": ["Home", "Priority case"],
         "title": "One case: Meridian Freightways",
-        "marks": [
-            ("case", "Meridian Freightways · contract C-2003 · awaiting review"),
-            ("clause", "Source: amendment AM1.1, page 4"),
-            ("prices", "Contract $12.30 vs billed $11.53"),
-            ("amount", "Potential underbilling"),
-        ],
+        "marks": [("case", "Meridian Freightways · contract C-2003 · awaiting Finance review")],
         "say": [
-            "One case from our synthetic dataset: Meridian Freightways, contract C-2003, awaiting Finance review.",
+            "One case from our synthetic dataset. Meridian Freightways, contract C-2003, awaiting Finance review.",
         ],
     },
     {
         "img": "02_contract_evidence",
-        "path": ["Leakage Analysis", "Contract evidence", "C-2003", "Page 4"],
+        "path": ["Leakage Analysis", "Contract evidence tab", "Contract C-2003", "Page 4"],
         "title": "The entitlement is in the contract",
         "marks": [
-            ("price", "Original unit price: USD 11.25"),
-            ("page4", "Page 4 of the contract"),
-            ("amendment", "Amendment AM1.1: USD 12.00 from 29 Sep 2024"),
-            ("terms", "Read by AI, with the clause cited"),
+            ("price", "Original price: USD 11.25"),
+            ("amendment", "Amendment AM1.1, page 4: USD 12.00 from 29 Sep 2024"),
         ],
         "say": [
             "The price was eleven twenty-five. On page four, an amendment raises it to twelve dollars from 29 September 2024. But billing kept using the old price, even after the amendment took effect.",
@@ -50,26 +44,29 @@ STEPS = [
     },
     {
         "img": "03_finding_chart",
-        "path": ["Leakage Analysis", "Prioritised findings", "F-003"],
+        "path": ["Leakage Analysis", "Prioritised findings tab", "Open finding: F-003"],
         "title": "The escalation was applied to the wrong base price",
         "marks": [
             ("escalation", "Jun 2025: +2.5% applied to the old price · $11.53 billed vs $12.30"),
             ("narrative", "15 invoice lines · USD 82,107.94 potential underbilling"),
         ],
         "say": [
-            "In June 2025, the two-and-a-half percent annual increase was applied to the wrong starting price. The invoice showed eleven fifty-three; the contract price was twelve thirty.",
+            "In June 2025, the two-and-a-half percent annual increase was applied to the wrong starting price. The invoice showed eleven fifty-three, and the contract price was twelve thirty.",
             "Across fifteen invoice lines, that's about eighty-two thousand dollars of potential underbilling.",
             "(pause)",
         ],
     },
     {
         "img": "04_finding_evidence",
-        "path": ["Leakage Analysis", "Prioritised findings", "F-003", "Evidence"],
+        "path": [
+            "Leakage Analysis",
+            "Prioritised findings tab",
+            "F-003",
+            "scroll to Contract evidence",
+        ],
         "title": "Every number traces to a clause and an invoice line",
         "marks": [
-            ("amendment", "Clause AM1.1, quoted from page 4"),
-            ("calculation", "Deterministic calculation: no AI arithmetic"),
-            ("lines", "Every affected invoice line"),
+            ("calculation", "Deterministic calculation, traced to clause AM1.1"),
             ("action", "Recommended action and draft rebilling note"),
         ],
         "say": [
@@ -78,26 +75,23 @@ STEPS = [
     },
     {
         "img": "05_data_exceptions",
-        "path": ["Review Queue", "Data exceptions"],
+        "path": ["Review Queue", "Data exceptions tab", "IL-00801"],
         "title": "It knows when not to calculate",
-        "marks": [
-            ("il00801", "EUR invoice vs USD contract: no FX policy, no number"),
-            ("caption", "Held lines are never counted as matches or leakage"),
-        ],
+        "marks": [("il00801", "EUR invoice vs USD contract: no FX policy, no number")],
         "say": [
-            "Just as important is what it refuses to do. A euro invoice against a dollar contract, with no approved FX policy: no number. It goes to a person.",
+            "Just as important is what it refuses to do. A euro invoice against a dollar contract, with no approved FX policy, gets no number. It goes to a person.",
         ],
     },
     {
         "img": "06_review_queue",
-        "path": ["Review Queue", "Findings to validate", "F-003"],
+        "path": ["Review Queue", "Findings to validate tab", "F-003"],
         "title": "Finance decides",
         "marks": [
             ("status", "Awaiting review"),
-            ("controls", "Decision left to Finance · nothing recorded"),
+            ("controls", "Finance decides · nothing recorded"),
         ],
         "say": [
-            "And it never decides. Finance validates, investigates or closes, and every decision goes into the audit trail. The system recommends; Finance decides.",
+            "And it never decides. Finance validates, investigates or closes, and every decision goes into the audit trail. The system recommends, and Finance decides.",
         ],
     },
 ]
@@ -107,17 +101,20 @@ CSS = """
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--ink);color:#fff;
   font-family:'Funnel Sans','Segoe UI',system-ui,sans-serif;overflow:hidden}
-header{height:84px;display:flex;align-items:center;gap:22px;padding:0 40px}
+header{height:76px;display:flex;align-items:center;gap:22px;padding:0 40px}
 .step{font-size:15px;font-weight:700;color:var(--ink);background:var(--orange);border-radius:999px;
   padding:6px 14px;white-space:nowrap}
 .titles{display:flex;flex-direction:column;gap:6px;min-width:0}
 h1{margin:0;font-size:26px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;color:var(--gray)}
-.crumbs span.c{background:var(--card);border:1px solid #3a3d38;border-radius:6px;padding:2px 9px;color:#fff}
-.crumbs span.sep{color:var(--orange)}
+.live{position:absolute;top:76px;left:40px;right:40px;height:40px;display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px dashed #5a5d57;border-radius:8px;padding:0 14px;font-size:14px;color:var(--gray)}
+.live .k{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--orange);margin-right:6px;white-space:nowrap}
+.live span.c{background:var(--ink);border:1px solid #3a3d38;border-radius:6px;padding:2px 9px;color:#fff;white-space:nowrap}
+.live span.sep{color:var(--orange)}
+.live .how{margin-left:auto;font-size:12px;color:#a9a7a0;white-space:nowrap}
 .tag{margin-left:auto;font-size:13px;color:var(--gray);text-align:right;white-space:nowrap}
 .tag b{color:var(--coral);letter-spacing:.06em}
-main{position:absolute;top:84px;bottom:44px;left:0;right:0;display:flex;align-items:center;justify-content:center;
+main{position:absolute;top:124px;bottom:44px;left:0;right:0;display:flex;align-items:center;justify-content:center;
   padding:8px 40px 12px}
 .frame{position:relative;background:#fff;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.45);
   overflow:hidden}
@@ -220,8 +217,10 @@ def main() -> None:
 <title>AI Revenue Leakage Hunter · Demo walkthrough</title>
 <style>{CSS}</style></head>
 <body>
-<header><span class="step"></span><div class="titles"><h1></h1><div class="crumbs"></div></div>
+<header><span class="step"></span><div class="titles"><h1></h1></div>
 <div class="tag"><b>SYNTHETIC · POTENTIAL · UNVALIDATED</b><br>Screens captured from the prototype, offline demo mode · reads files, no live integrations</div></header>
+<div class="live"><span class="k">IN THE LIVE APP ▸</span><span class="crumbs" style="display:flex;gap:6px;align-items:center"></span>
+<span class="how">http://localhost:8501 · start: .\\scripts\\tasks.ps1 offline · terms: Claude extraction · Offline demo mode on</span></div>
 <main><div class="frame"></div></main>
 <div id="script"></div>
 <footer>{dots}<span class="hint">→ next · ← back · N script · F full screen</span></footer>

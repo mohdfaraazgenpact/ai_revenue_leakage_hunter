@@ -43,14 +43,14 @@ Word-for-word script for the **live 7-minute pitch** (deck + quick demo). It rep
 >
 > The solid lines are what the prototype uses today: contracts and invoices, from files. The dashed lines are the roadmap: surcharges, minimum commitments, rebates and unbilled orders, and later, supplier overbilling in accounts payable.
 
-**Alt+Tab to the demo page** (already open full screen, on screen 1). Each **→** adds the next highlight.
+**Alt+Tab to the demo page** (already open full screen, on screen 1). Each **→** adds the next highlight: one per spoken point, then **→** moves to the next screen. The bar at the top of each screen shows how to reach that page in the live app.
 
 ## Demo · Meridian Freightways (2:00)
 
-**Screen 1 · Priority case** (→ ×4, about 10 s)
+**Screen 1 · Priority case** (→ ×1, about 10 s)
 > One case from our synthetic dataset: Meridian Freightways, contract C-2003, awaiting Finance review.
 
-**→ Screen 2 · Contract evidence** (→ ×4, about 25 s)
+**→ Screen 2 · Contract evidence** (→ ×2, about 25 s)
 > The price was eleven twenty-five. On page four, an amendment raises it to twelve dollars from 29 September 2024. But billing kept using the old price, even after the amendment took effect.
 
 **→ Screen 3 · Price chart** (→ ×2, about 25 s)
@@ -60,10 +60,10 @@ Word-for-word script for the **live 7-minute pitch** (deck + quick demo). It rep
 
 *Pause.*
 
-**→ Screen 4 · Evidence and action** (→ ×4, about 20 s)
+**→ Screen 4 · Evidence and action** (→ ×2, about 20 s)
 > Every number traces to a clause and an invoice line. Finance gets a recommended action and a draft rebilling note.
 
-**→ Screen 5 · Data exceptions** (→ ×2, about 20 s)
+**→ Screen 5 · Data exceptions** (→ ×1, about 20 s)
 > Just as important is what it refuses to do. A euro invoice against a dollar contract, with no approved FX policy: no number. It goes to a person.
 
 **→ Screen 6 · Finance review** (→ ×2, about 20 s)
