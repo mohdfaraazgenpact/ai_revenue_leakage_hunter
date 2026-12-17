@@ -1,0 +1,428 @@
+WEBVTT
+
+0c26b9a4-f0d5-46e7-9821-059006e9185b-0
+00:00:00.040 --> 00:00:03.640
+The contract says one thing,
+the invoice says another.
+
+b115860d-0d8d-4f6f-be32-862aaa8a13f9-0
+00:00:03.840 --> 00:00:05.680
+The cash never tells you why.
+
+75e07ec0-ced9-4b60-9d32-8e937ebcdb2f-0
+00:00:06.520 --> 00:00:09.840
+The question isn't just what did we
+invoice,
+
+75e07ec0-ced9-4b60-9d32-8e937ebcdb2f-1
+00:00:09.840 --> 00:00:15.080
+it's what should we have invoiced and
+what happened to the difference.
+
+24de9a45-c2d9-4601-98a5-861c5768fac8-0
+00:00:16.280 --> 00:00:22.926
+My name is Mohammad Faraz and this is AI
+based revenue leakage center in order to
+
+24de9a45-c2d9-4601-98a5-861c5768fac8-1
+00:00:22.926 --> 00:00:25.520
+cash pricing lives in contracts.
+
+27f6d33b-e66e-472b-ad59-ac65017cdbd5-0
+00:00:25.760 --> 00:00:30.600
+They are base prices,
+annual escalations and amendments which
+
+27f6d33b-e66e-472b-ad59-ac65017cdbd5-1
+00:00:30.600 --> 00:00:35.440
+are signed months later,
+sometimes on multiple pages of APDF.
+
+51628b0c-6f2b-49c7-921b-fe70c4ce8c56-0
+00:00:35.560 --> 00:00:40.132
+Billing runs from a prize master and when
+the two drift apart,
+
+51628b0c-6f2b-49c7-921b-fe70c4ce8c56-1
+00:00:40.132 --> 00:00:42.600
+nothing necessary raises an alert.
+
+3052a666-ff7c-4140-8e2c-f8491fbd0478-0
+00:00:43.360 --> 00:00:47.232
+A customer is unlikely to tell you they
+have been under build,
+
+3052a666-ff7c-4140-8e2c-f8491fbd0478-1
+00:00:47.232 --> 00:00:51.720
+so the gap repeats on every invoice and
+compounds with every escalation.
+
+b41e28e9-2178-4422-b83e-8f6022154ecf-0
+00:00:52.400 --> 00:00:54.960
+Today,
+finding it means someone reading
+
+b41e28e9-2178-4422-b83e-8f6022154ecf-1
+00:00:54.960 --> 00:00:59.120
+contracts line by line against invoices
+and dead does not scale.
+
+cd3153ed-fbd8-4476-af1c-f8c1979a2dbc-0
+00:01:00.160 --> 00:01:04.480
+So there's the opportunity,
+the gap and the solution.
+
+4f5ce91e-352d-4a42-8526-29555ed2f1e3-0
+00:01:05.960 --> 00:01:09.160
+We want to highlight how much value could
+be hiding here.
+
+42fee700-b84c-438f-b2ae-15138cf92e31-0
+00:01:09.880 --> 00:01:15.040
+As per MGI research,
+it puts revenue leakage at 3 to 5%.
+
+cd0b1123-a2c9-4a4e-a52e-931a276a4e91-0
+00:01:15.320 --> 00:01:21.058
+But across the whole monetization process,
+we address an error problem,
+
+cd0b1123-a2c9-4a4e-a52e-931a276a4e91-1
+00:01:21.058 --> 00:01:25.760
+the gap between contractual entitlement
+and invoice price.
+
+60006505-8c2c-4876-a555-7167b478e853-0
+00:01:26.600 --> 00:01:32.993
+So we deliberately plan on 1% for an
+illustrative business with $1 billion of
+
+60006505-8c2c-4876-a555-7167b478e853-1
+00:01:32.993 --> 00:01:39.058
+Billings in invoice and in scope,
+that's $10 million of potential leakage
+
+60006505-8c2c-4876-a555-7167b478e853-2
+00:01:39.058 --> 00:01:44.960
+that we can investigate, not 10,000,
+000 lbs, not 10 million recovered.
+
+b5ecf3d1-debb-42eb-be74-18171bf76de4-0
+00:01:45.520 --> 00:01:50.640
+We mean that $10,000,000 to investigate,
+validate, and quantify.
+
+9a30e348-f5d2-478c-93a9-a73ba97d52ee-0
+00:01:51.680 --> 00:01:55.520
+The value is lost between the entitlement
+and record cash.
+
+f5215f66-09e5-451f-bc6e-4266f0c0d324-0
+00:01:56.760 --> 00:01:58.320
+AI reads the contracts.
+
+1efa5f65-858f-4d08-a6c2-093ea1179be4-0
+00:01:58.520 --> 00:02:02.034
+It reads the prices, escalations,
+amendments,
+
+1efa5f65-858f-4d08-a6c2-093ea1179be4-1
+00:02:02.034 --> 00:02:04.480
+and even rates written in words.
+
+1a679cc8-7c5d-472f-9a39-753b886a6ec7-0
+00:02:05.320 --> 00:02:11.612
+The deterministic rules reprise every
+invoice line against that entitlement,
+
+1a679cc8-7c5d-472f-9a39-753b886a6ec7-1
+00:02:11.612 --> 00:02:14.800
+and every finding carries its evidence.
+
+e5515e67-5714-4cb0-9bac-0b7dcc44f69c-0
+00:02:15.960 --> 00:02:20.742
+AI extracts and explains the
+deterministic rules reconcile and
+
+e5515e67-5714-4cb0-9bac-0b7dcc44f69c-1
+00:02:20.742 --> 00:02:25.070
+quantify and the finance which is the
+human in the loop,
+
+e5515e67-5714-4cb0-9bac-0b7dcc44f69c-2
+00:02:25.070 --> 00:02:27.119
+the validate anxious sites.
+
+3ae567f1-be0e-4ce7-9a62-bf556d93a0d4-0
+00:02:28.080 --> 00:02:30.000
+The AI never does the money.
+
+7312dbf1-6f47-41c3-815b-627cdc869180-0
+00:02:30.720 --> 00:02:33.840
+Let me show you through one of the
+example.
+
+9faebdd1-ee93-4eb7-a379-e9f0d6e56f38-0
+00:02:34.480 --> 00:02:41.160
+Here's one case from over synthetic data
+set, the Meridian freight Airways.
+
+f80fcc84-802c-47ef-ad09-9e5837cb34f6-0
+00:02:43.040 --> 00:02:53.177
+The dates you will see belong to 2024 and
+2025 are a deliberate synthetic data set
+
+f80fcc84-802c-47ef-ad09-9e5837cb34f6-1
+00:02:53.177 --> 00:02:59.040
+build to test amendments and escalations
+right.
+
+a2ae6efb-45ba-4e30-871a-53d03c7a3a0b-0
+00:03:00.080 --> 00:03:09.400
+So here in on this page the as you can
+see the original unit price was 11/25.
+
+5fed445d-7564-4801-8a5c-01c123b6f57f-0
+00:03:11.200 --> 00:03:22.080
+On page four of the contract an amendment
+raises it to $12.00 from September 2024.
+
+1f3e877d-72e4-4809-9170-a9120d054635-0
+00:03:22.880 --> 00:03:26.807
+This amendment is in the contract,
+the invoice,
+
+1f3e877d-72e4-4809-9170-a9120d054635-1
+00:03:26.807 --> 00:03:30.080
+but the invoice never picks it up right.
+
+cfce167b-127e-4e39-a835-28d6f4cf42f9-0
+00:03:30.080 --> 00:03:33.600
+As you can see here it is, it is old one.
+
+b1405f2e-66f7-42a3-90f4-d5cb14bf0486-0
+00:03:35.160 --> 00:03:41.022
+Now coming to the escalation right then
+in June 2025,
+
+b1405f2e-66f7-42a3-90f4-d5cb14bf0486-1
+00:03:41.022 --> 00:03:47.862
+the 2 1/2% escalation was applied but to
+the wrong base price,
+
+b1405f2e-66f7-42a3-90f4-d5cb14bf0486-2
+00:03:47.862 --> 00:03:51.120
+which is 1153 instead of 1230.
+
+de9f0c6d-4b39-4462-ae20-5e279f3788da-0
+00:03:51.680 --> 00:03:58.443
+According to across 15 invoice lines
+that's are about $82,
+
+de9f0c6d-4b39-4462-ae20-5e279f3788da-1
+00:03:58.443 --> 00:04:02.800
+000 of potential under blame, correct?
+
+c1f94aa4-1d74-4136-97ba-6c041d4724e3-0
+00:04:03.560 --> 00:04:10.310
+Now, if we go to the contract evidence,
+we'll see here like every number is
+
+c1f94aa4-1d74-4136-97ba-6c041d4724e3-1
+00:04:10.310 --> 00:04:15.818
+traceable to the clause and the invoice
+line, as you can see,
+
+c1f94aa4-1d74-4136-97ba-6c041d4724e3-2
+00:04:15.818 --> 00:04:22.479
+and the finance team gets a recommended
+action and a draft revealing note.
+
+8b1b8d46-63af-4c23-894d-01b4d93d92c5-0
+00:04:23.520 --> 00:04:31.403
+If you see at the recommended action, it,
+it has all the information required for
+
+8b1b8d46-63af-4c23-894d-01b4d93d92c5-1
+00:04:31.403 --> 00:04:39.094
+the finance team to take a decision and
+invoicing EUR against a dollar contract
+
+8b1b8d46-63af-4c23-894d-01b4d93d92c5-2
+00:04:39.094 --> 00:04:45.440
+with no approved exchange policy,
+no number, it goes to a person.
+
+67411e13-8700-444e-9f39-65c2c2b9e75d-0
+00:04:46.480 --> 00:04:52.167
+And in case duplicates,
+invalid dates and ambiguous clauses go to
+
+67411e13-8700-444e-9f39-65c2c2b9e75d-1
+00:04:52.167 --> 00:04:57.682
+the review to the system never guesses
+and makes any decisions,
+
+67411e13-8700-444e-9f39-65c2c2b9e75d-2
+00:04:57.682 --> 00:05:01.560
+then this is for the finance team to
+decide.
+
+fd6ec2e4-151a-4327-8969-69af4a99b754-0
+00:05:02.440 --> 00:05:06.404
+Herein they will receive a status that
+awaiting review,
+
+fd6ec2e4-151a-4327-8969-69af4a99b754-1
+00:05:06.404 --> 00:05:11.005
+which means if it does not,
+if the finance team does not want to
+
+fd6ec2e4-151a-4327-8969-69af4a99b754-2
+00:05:11.005 --> 00:05:14.120
+replace it,
+they have the complete control.
+
+0dd6acaa-c712-448d-aab0-8969ae94a8b4-0
+00:05:14.120 --> 00:05:19.823
+Each finding is presented for human
+validation and the decision is captured
+
+0dd6acaa-c712-448d-aab0-8969ae94a8b4-1
+00:05:19.823 --> 00:05:22.600
+in an audit trial for future reviews.
+
+e7b64ef8-788e-48c7-9979-6c0b1f90d6b8-0
+00:05:22.840 --> 00:05:27.991
+Now coming back to our slides,
+so we see like the detected is not
+
+e7b64ef8-788e-48c7-9979-6c0b1f90d6b8-1
+00:05:27.991 --> 00:05:30.880
+validated and validated is not build.
+
+c67f2687-d5d2-491e-ab77-c206f8630486-0
+00:05:31.240 --> 00:05:36.972
+While the build is not collected today,
+the prototype covers detection and the
+
+c67f2687-d5d2-491e-ab77-c206f8630486-1
+00:05:36.972 --> 00:05:42.560
+finance review workflow with an audit
+trial for complete human interference.
+
+45c8d670-546c-4546-961c-4a18e6b44b36-0
+00:05:43.480 --> 00:05:47.584
+Billing, corrections,
+receivables and cash receipt are the
+
+45c8d670-546c-4546-961c-4a18e6b44b36-1
+00:05:47.584 --> 00:05:51.480
+target operating model that we could take
+into a pilot.
+
+f5150fc2-baba-4cfa-be6e-3cfa1b4009a0-0
+00:05:52.680 --> 00:05:57.880
+What we have shown and proved today is
+that every finding comes with a clause
+
+f5150fc2-baba-4cfa-be6e-3cfa1b4009a0-1
+00:05:57.880 --> 00:06:01.080
+level evidence and a deterministic
+calculation.
+
+0e55ced9-d624-4656-bc6d-f00dfb6a133c-0
+00:06:01.720 --> 00:06:05.480
+Anything uncertain goes to review and
+every decision is logged.
+
+2502a32d-a97c-4c5b-9fd9-db8835d6632d-0
+00:06:06.000 --> 00:06:11.262
+It's a working prototype on synthetic
+data with 100 automatic test on our
+
+2502a32d-a97c-4c5b-9fd9-db8835d6632d-1
+00:06:11.262 --> 00:06:12.400
+development set.
+
+c40e3c90-5ad9-4f6c-8ffe-11a96eacd0a0-0
+00:06:12.600 --> 00:06:17.880
+The AI version reads every key contract
+field correctly and found all the CD
+
+c40e3c90-5ad9-4f6c-8ffe-11a96eacd0a0-1
+00:06:17.880 --> 00:06:20.280
+leakage with no false over billing.
+
+2244635b-1ac0-4e80-8241-b9638898c03b-0
+00:06:20.880 --> 00:06:23.920
+To be clear, that's a development set,
+not a blind test.
+
+e42607d1-7262-495a-9a95-a1e4c9696610-0
+00:06:24.320 --> 00:06:28.880
+Our next milestone is a blind test on
+contracts the system has never seen.
+
+baa71394-2b21-4513-93c6-ac02f1bf0033-0
+00:06:29.960 --> 00:06:34.960
+It is designed to complement existing
+finance system and not to replace them.
+
+51c65115-60b2-4331-aa72-d22d78b23f3a-0
+00:06:35.760 --> 00:06:40.320
+The precise integration points would be
+validated with the platform owners.
+
+2ce49a18-65f9-47bf-bdf3-8265cdd38ed1-0
+00:06:41.280 --> 00:06:46.770
+What we need is a finance partner to
+validate the roles and the workflow time
+
+2ce49a18-65f9-47bf-bdf3-8265cdd38ed1-1
+00:06:46.770 --> 00:06:52.049
+with the owner of our existing finance
+platforms to see where this revenue
+
+2ce49a18-65f9-47bf-bdf3-8265cdd38ed1-2
+00:06:52.049 --> 00:06:57.680
+leakage hunter fits and a sponsorship for
+a controlled pilot unauthorized data.
+
+5283cb22-6789-4d32-b8c2-ad776432e019-0
+00:06:59.760 --> 00:07:04.200
+The breakthrough is meant another
+dashboard that reports what's happening.
+
+5e6652d9-7f84-4fb1-a031-7d4276d41577-0
+00:07:04.280 --> 00:07:09.058
+It's connecting what the business was
+entitled to earn with what it will and
+
+5e6652d9-7f84-4fb1-a031-7d4276d41577-1
+00:07:09.058 --> 00:07:12.720
+giving finance team the evidence to act
+on the difference.
+
+e8b117ba-d2f3-4d16-8d51-65d46b19599b-0
+00:07:13.040 --> 00:07:13.640
+Thank you.
+
+9a3bb169-bcb2-4cb2-8e7b-72eac5bafa9c-0
+00:07:14.440 --> 00:07:20.429
+For reference,
+a short appendix has been added to cover
+
+9a3bb169-bcb2-4cb2-8e7b-72eac5bafa9c-1
+00:07:20.429 --> 00:07:28.880
+what a pilot would measure and where each
+step of the AI revenue hunter lives.
+
+e509ad88-789e-4353-a0dd-ea85ddd21eb0-0
+00:07:30.680 --> 00:07:38.421
+The case study that we have covered line
+by line and end to end business process
+
+e509ad88-789e-4353-a0dd-ea85ddd21eb0-1
+00:07:38.421 --> 00:07:41.480
+of this AI based revenue hunter.
