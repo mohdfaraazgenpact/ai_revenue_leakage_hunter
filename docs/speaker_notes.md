@@ -26,7 +26,7 @@ The solid lines show what the prototype uses today, contract and invoice files. 
 
 *[ALT+TAB to the demo page, screen 1]*
 
-## Demo walkthrough · Meridian Freightways (about 2 min)
+## Demo walkthrough · Meridian Freightways (about 1 min 40 s)
 
 *Before you start.* Open the demo page full screen on screen 1. Each press of → shows the next highlight, and after the last highlight it moves to the next screen. The bar at the top of each screen shows the same page in the live app, started with `.\scripts\tasks.ps1 offline` on localhost port 8501, with contract terms from Claude extraction and Offline demo mode on. Press N on the demo page to show these lines on screen.
 
@@ -78,7 +78,7 @@ The second is Genpact. Genpact already works inside Finance and order-to-cash op
 
 Commercially, it starts as a fixed-scope diagnostic, becomes a managed service, and grows into an accelerator in Finance and O2C programmes.
 
-## Slide 7 · 90 days to a go/no-go (55 s)
+## Slide 7 · 90 days to a go/no-go (60 s)
 
 Here's how we'd validate Hunter in ninety days.
 
@@ -109,5 +109,5 @@ Thank you.
 ## If something goes wrong
 
 - **If the demo page fails**, type **4** and press Enter in the slide show for the hidden Meridian slide, and say the demo lines over it.
-- **If you're running long**, don't rush the Meridian demo or the closing ask. Instead cut the MGI sentence on slide 2, merge demo screens 5 and 6, and cut the development-dataset paragraph on slide 7 (the numbers are on the slide).
+- **If you're running long**, don't rush the Meridian demo or the closing ask. Instead cut, in this order, the development-dataset paragraph on slide 7 (the numbers are on the slide), the MGI sentence on slide 2, and demo screen 6 (say its line over screen 5).
 - **For questions**, use `docs/qa_prep.md` and appendix A1 to A5 in the deck.
